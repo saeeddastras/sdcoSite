@@ -26,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className={ibmPlexArabic.variable}>
-      <body className="antialiased bg-[#FAF6F0] text-[#1C1917] min-h-screen">
+    <html lang="fa" dir="rtl" className={ibmPlexArabic.variable} suppressHydrationWarning>
+      <body className="antialiased bg-[#FAF6F0] text-[#1C1917] min-h-screen" suppressHydrationWarning>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[120] focus:rounded-xl focus:bg-[#1C1917] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B84321]"
