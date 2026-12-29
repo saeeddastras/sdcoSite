@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id            Int      @id @default(autoincrement())
+  title         String
+  slug          String   @unique
+  summary       String   @db.Text
+  challenge     String   @db.Text
+  solution      String   @db.Text
+  result        String   @db.Text
+  techStack     String
+  coverImage    String?
+  galleryImages Json?
+  demoUrl       String?
+  storeUrl      String?
+  featured      Boolean  @default(false)
+  published     Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([published, featured, sortOrder])
+}
+
+model Post {
+  id             Int       @id @default(autoincrement())
+  title          String
+  slug           String    @unique
+  excerpt        String    @db.Text
+  content        String    @db.LongText
+  coverImage     String?
+  seoTitle       String?
+  seoDescription String?   @db.Text
+  isPopular      Boolean   @default(false)
+  published      Boolean   @default(false)
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, isPopular, publishedAt])
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  role        String
+  company     String
+  period      String
+  description String   @db.Text
+  techStack   String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([sortOrder])
+}
+
+model Testimonial {
+  id         Int      @id @default(autoincrement())
+  authorName String
+  authorRole String
+  quote      String   @db.Text
+  avatarUrl  String?
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Inquiry {
+  id            Int      @id @default(autoincrement())
+  name          String
+  contactInfo   String
+  projectType   String
+  budget        String
+  message       String   @db.Text
+  estimatorData Json?
+  status        String   @default("NEW")
+  isRead        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  @@index([status, isRead, createdAt])
+}
+
+model Package {
+  id           Int      @id @default(autoincrement())
+  title        String
+  subtitle     String
+  priceText    String
+  deliveryTime String
+  features     Json
+  ctaText      String   @default("برآورد و سفارش")
+  isPopular    Boolean  @default(false)
+  published    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model FaqItem {
+  id        Int      @id @default(autoincrement())
+  question  String
+  answer    String   @db.Text
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+model SiteSettings {
+  id                 Int     @id @default(1)
+  brandName          String  @default("سعید دسترس")
+  heroImageUrl       String?
+  headline           String  @db.Text
+  shortBio           String  @db.Text
+  longBio            String  @db.LongText
+  availabilityStatus Boolean @default(true)
+  availabilityText   String  @default("آماده پذیرش پروژه جدید • مشهد / ریموت")
+  nowText            String  @db.Text
+  leadMagnetTitle    String  @default("چک‌لیست رایگان ۷ نکته قبل از سفارش ساخت اپلیکیشن")
+  leadMagnetUrl      String?
+  telegramUrl        String?
+  whatsappUrl        String?
+  phone              String?
+  githubUrl          String?
+  linkedinUrl        String?
+  estimatorConfig    Json?
+}
