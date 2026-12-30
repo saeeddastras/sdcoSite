@@ -12,6 +12,7 @@ import { PortfolioSection } from "@/components/public/PortfolioSection";
 import { ServicesBento } from "@/components/public/ServicesBento";
 import { AboutStudioSection } from "@/components/public/AboutStudioSection";
 import { CollaborationJourneySection } from "@/components/public/CollaborationJourneySection";
+import { TestimonialsSection } from "@/components/public/TestimonialsSection";
 import { FaqTestimonialsSection } from "@/components/public/FaqTestimonialsSection";
 import { BlogSection } from "@/components/public/BlogSection";
 import { ContactSection } from "@/components/public/ContactSection";
@@ -96,11 +97,12 @@ export default async function HomePage() {
         <Navbar brandName={settings.brandName} />
         <main id="main-content">
           <HeroSection settings={settings} />
-          <Reveal><PortfolioSection projects={showcaseProjects} /></Reveal>
-          <Reveal><ServicesBento /></Reveal>
           <Reveal><AboutStudioSection settings={settings} /></Reveal>
+          <Reveal><ServicesBento /></Reveal>
+          <Reveal><PortfolioSection projects={showcaseProjects} /></Reveal>
           <Reveal><CollaborationJourneySection brandName={settings.brandName} /></Reveal>
-          <Reveal><FaqTestimonialsSection faqs={faqs} testimonials={testimonials} /></Reveal>
+          <Reveal><TestimonialsSection testimonials={testimonials} /></Reveal>
+          <Reveal><FaqTestimonialsSection faqs={faqs} /></Reveal>
           <Reveal><BlogSection popularPosts={popularPosts} latestPosts={latestPosts} /></Reveal>
           <Reveal><ContactSection settings={settings} /></Reveal>
         </main>

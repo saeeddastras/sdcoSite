@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
-import { siteSettingsSchema, quickStatusSchema } from "@/lib/validators";
+import { siteSettingsSchema } from "@/lib/validators";
 import { requireApiAuth, handleApiError } from "@/lib/api-helpers";
 import {
   getSiteSettings,
   updateSiteSettings,
-  updateQuickStatus,
 } from "@/services/settings.service";
 
 export async function GET() {
@@ -28,22 +27,6 @@ export async function PUT(request: Request) {
 
     revalidatePath("/");
     revalidatePath("/blog");
-    return NextResponse.json({ data: updated });
-  } catch (error) {
-    return handleApiError(error);
-  }
-}
-
-export async function PATCH(request: Request) {
-  const unauthorized = await requireApiAuth();
-  if (unauthorized) return unauthorized;
-
-  try {
-    const body = await request.json();
-    const parsed = quickStatusSchema.parse(body);
-    const updated = await updateQuickStatus(parsed);
-
-    revalidatePath("/");
     return NextResponse.json({ data: updated });
   } catch (error) {
     return handleApiError(error);

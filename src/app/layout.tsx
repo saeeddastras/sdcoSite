@@ -30,7 +30,7 @@ export default function RootLayout({
       <body className="antialiased bg-[#FAF6F0] text-[#1C1917] min-h-screen" suppressHydrationWarning>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[120] focus:rounded-xl focus:bg-[#1C1917] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B84321]"
+          className="fixed top-3 right-3 z-[120] rounded-xl bg-[#1C1917] px-4 py-2.5 min-h-[44px] inline-flex items-center text-sm font-bold text-white shadow-lg opacity-0 -translate-y-4 pointer-events-none focus:opacity-100 focus:translate-y-0 focus:pointer-events-auto focus:outline-none focus:ring-2 focus:ring-[#B84321] transition-all duration-150"
         >
           پرش به محتوای اصلی
         </a>

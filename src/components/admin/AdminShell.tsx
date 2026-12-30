@@ -25,7 +25,7 @@ interface AdminShellProps {
 }
 
 const ADMIN_NAV = [
-  { href: "/admin", label: "داشبورد و وضعیت سریع", icon: LayoutDashboard, exact: true },
+  { href: "/admin", label: "داشبورد مدیریت", icon: LayoutDashboard, exact: true },
   { href: "/admin/projects", label: "نمونه‌کارها (Portfolio)", icon: FolderKanban },
   { href: "/admin/posts", label: "وبلاگ و سئو (CMS)", icon: FileText },
   { href: "/admin/faq", label: "سوالات متداول (FAQ)", icon: HelpCircle },

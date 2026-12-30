@@ -1,11 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Send, Phone, MessageCircle, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Send, Phone, MessageCircle, CheckCircle2 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { PROJECT_SCENARIOS, PLATFORM_OPTIONS } from "@/lib/scenarios";
+import {
+  ORDER_STAGES,
+  ORDER_PRODUCTS,
+  type OrderStageId,
+} from "@/lib/scenarios";
 
 export interface QuickContactLinks {
   telegramUrl?: string | null;
@@ -14,20 +18,23 @@ export interface QuickContactLinks {
 }
 
 export interface OpenOrderOptions {
-  scenario?: string;
-  platform?: string;
+  stageId?: OrderStageId;
+  product?: string;
   note?: string;
 }
 
+export interface OrderPreset extends OpenOrderOptions {
+  seq: number;
+}
+
 interface QuickOrderContextValue {
-  openOrderModal: (
-    scenarioOrOptions?: string | OpenOrderOptions,
-    defaultNote?: string
-  ) => void;
+  openOrderModal: (options?: OpenOrderOptions) => void;
+  preset: OrderPreset | null;
 }
 
 const QuickOrderContext = React.createContext<QuickOrderContextValue>({
   openOrderModal: () => {},
+  preset: null,
 });
 
 export function useQuickOrder() {
@@ -39,6 +46,7 @@ const DRAFT_KEY = "quick_order_draft_v1";
 interface FormErrors {
   name?: string;
   contactInfo?: string;
+  message?: string;
   form?: string;
 }
 
@@ -51,24 +59,23 @@ export function QuickOrderProvider({
 }) {
   const { showToast } = useToast();
   const [open, setOpen] = React.useState(false);
-  const [showDock, setShowDock] = React.useState(false);
-  const [contactVisible, setContactVisible] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [errors, setErrors] = React.useState<FormErrors>({});
+  const [preset, setPreset] = React.useState<OrderPreset | null>(null);
 
   const [form, setForm] = React.useState<{
     name: string;
     contactInfo: string;
-    scenario: string;
-    platform: string;
+    stageId: OrderStageId;
+    product: string;
     message: string;
     website: string;
   }>({
     name: "",
     contactInfo: "",
-    scenario: PROJECT_SCENARIOS[0].value,
-    platform: PLATFORM_OPTIONS[0],
+    stageId: ORDER_STAGES[0].id,
+    product: ORDER_PRODUCTS[0],
     message: "",
     website: "",
   });
@@ -81,9 +88,18 @@ export function QuickOrderProvider({
       setForm((prev) => ({
         ...prev,
         name: typeof saved.name === "string" ? saved.name : prev.name,
-        contactInfo: typeof saved.contactInfo === "string" ? saved.contactInfo : prev.contactInfo,
-        scenario: typeof saved.scenario === "string" ? saved.scenario : prev.scenario,
-        platform: typeof saved.platform === "string" ? saved.platform : prev.platform,
+        contactInfo:
+          typeof saved.contactInfo === "string" ? saved.contactInfo : prev.contactInfo,
+        stageId:
+          typeof saved.stageId === "string" &&
+          ORDER_STAGES.some((s) => s.id === saved.stageId)
+            ? (saved.stageId as OrderStageId)
+            : prev.stageId,
+        product:
+          typeof saved.product === "string" &&
+          (ORDER_PRODUCTS as readonly string[]).includes(saved.product)
+            ? saved.product
+            : prev.product,
         message: typeof saved.message === "string" ? saved.message : prev.message,
       }));
     } catch {
@@ -101,8 +117,8 @@ export function QuickOrderProvider({
           JSON.stringify({
             name: form.name,
             contactInfo: form.contactInfo,
-            scenario: form.scenario,
-            platform: form.platform,
+            stageId: form.stageId,
+            product: form.product,
             message: form.message,
           })
         );
@@ -112,62 +128,66 @@ export function QuickOrderProvider({
     }
   }, [form, done]);
 
-  React.useEffect(() => {
-    const onScroll = () => setShowDock(window.scrollY > 360);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  React.useEffect(() => {
-    const contactEl = document.getElementById("contact");
-    if (!contactEl) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setContactVisible(entry.isIntersecting),
-      { threshold: 0.12 }
-    );
-    observer.observe(contactEl);
-    return () => observer.disconnect();
-  }, []);
-
-  const openOrderModal = React.useCallback(
-    (scenarioOrOptions?: string | OpenOrderOptions, defaultNote?: string) => {
-      const opts: OpenOrderOptions =
-        typeof scenarioOrOptions === "object" && scenarioOrOptions !== null
-          ? scenarioOrOptions
-          : { scenario: scenarioOrOptions, note: defaultNote };
-
-      setDone(false);
-      setErrors({});
-      setForm((prev) => ({
-        ...prev,
-        scenario: opts.scenario || PROJECT_SCENARIOS[0].value,
-        platform: opts.platform || PLATFORM_OPTIONS[0],
-        message: opts.note ?? "",
+  const openOrderModal = React.useCallback((opts?: OpenOrderOptions) => {
+    const orderSection = document.getElementById("order-experience");
+    if (orderSection) {
+      setPreset((prev) => ({
+        stageId: opts?.stageId,
+        product: opts?.product,
+        note: opts?.note,
+        seq: (prev?.seq ?? 0) + 1,
       }));
-      setOpen(true);
-    },
-    []
-  );
+      orderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    setDone(false);
+    setErrors({});
+    setForm((prev) => ({
+      ...prev,
+      stageId: opts?.stageId ?? prev.stageId,
+      product: opts?.product ?? prev.product,
+      message: opts?.note !== undefined ? opts.note : prev.message,
+    }));
+    setOpen(true);
+  }, []);
+
+  const validTelegram = links.telegramUrl || null;
+  const validWhatsapp = links.whatsappUrl || null;
+  const validPhone = links.phone || null;
 
   const fallbackChannelText = React.useMemo(() => {
     const channels: string[] = [];
-    if (links.telegramUrl) channels.push("تلگرام");
-    if (links.whatsappUrl) channels.push("واتساپ");
-    if (links.phone) channels.push("تماس تلفنی");
+    if (validTelegram) channels.push("تلگرام");
+    if (validWhatsapp) channels.push("واتساپ");
+    if (validPhone) channels.push("تماس تلفنی");
     return channels.length > 0
       ? `لطفاً از طریق ${channels.join(" یا ")} پیام دهید.`
       : "لطفاً چند لحظه بعد دوباره تلاش کنید.";
-  }, [links.telegramUrl, links.whatsappUrl, links.phone]);
+  }, [validTelegram, validWhatsapp, validPhone]);
 
   const validateClient = (): boolean => {
     const nextErrors: FormErrors = {};
-    if (form.name.trim().length < 2) {
+    const trimmedName = form.name.trim();
+    const trimmedContact = form.contactInfo.trim();
+    const trimmedMsg = form.message.trim();
+
+    if (trimmedName.length < 2) {
       nextErrors.name = "لطفاً نام خود را وارد کنید (حداقل ۲ حرف).";
+    } else if (trimmedName.length > 120) {
+      nextErrors.name = "نام نباید بیشتر از ۱۲۰ کاراکتر باشد.";
     }
-    if (form.contactInfo.trim().length < 3) {
+
+    if (trimmedContact.length < 3) {
       nextErrors.contactInfo = "شماره تماس، آیدی تلگرام یا ایمیل معتبر وارد کنید.";
+    } else if (trimmedContact.length > 160) {
+      nextErrors.contactInfo = "اطلاعات تماس نباید بیشتر از ۱۶۰ کاراکتر باشد.";
     }
+
+    if (trimmedMsg.length > 3500) {
+      nextErrors.message = "متن توضیحات بیش از حد طولانی است.";
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -178,8 +198,10 @@ export function QuickOrderProvider({
     if (!validateClient()) return;
 
     setSubmitting(true);
+    const activeStage =
+      ORDER_STAGES.find((s) => s.id === form.stageId) ?? ORDER_STAGES[0];
     const trimmedNote = form.message.trim();
-    const composedMessage = `[سناریو: ${form.scenario} | محصول: ${form.platform}]${
+    const composedMessage = `[موقعیت: ${activeStage.title} | نیاز: ${form.product}]${
       trimmedNote ? ` — توضیحات: ${trimmedNote}` : ""
     }`;
 
@@ -190,13 +212,13 @@ export function QuickOrderProvider({
         body: JSON.stringify({
           name: form.name.trim(),
           contactInfo: form.contactInfo.trim(),
-          projectType: form.platform,
-          budget: form.scenario,
+          projectType: form.product,
+          budget: activeStage.shortLabel,
           message: composedMessage,
           website: form.website,
           estimatorData: {
-            platform: form.platform,
-            features: [form.scenario],
+            platform: activeStage.title,
+            features: [form.product],
             estimatedPrice: "توافق در جلسه مشاوره رایگان",
             estimatedTime: "متناسب با فازبندی پروژه",
           },
@@ -213,8 +235,8 @@ export function QuickOrderProvider({
       setForm({
         name: "",
         contactInfo: "",
-        scenario: PROJECT_SCENARIOS[0].value,
-        platform: PLATFORM_OPTIONS[0],
+        stageId: ORDER_STAGES[0].id,
+        product: ORDER_PRODUCTS[0],
         message: "",
         website: "",
       });
@@ -233,36 +255,9 @@ export function QuickOrderProvider({
     }
   };
 
-  const shouldRenderDock = showDock && !contactVisible && !open;
-
   return (
-    <QuickOrderContext.Provider value={{ openOrderModal }}>
+    <QuickOrderContext.Provider value={{ openOrderModal, preset }}>
       {children}
-
-      {shouldRenderDock && (
-        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => openOrderModal()}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-5 py-3 min-h-[44px] shadow-[0_14px_34px_-8px_rgba(194,73,39,0.5)] border border-white/20 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1917] focus-visible:ring-offset-2"
-          >
-            <span>ثبت سفارش پروژه</span>
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-
-          {links.telegramUrl && (
-            <a
-              href={links.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="پیام مستقیم در تلگرام"
-              className="min-h-[44px] min-w-[44px] rounded-full bg-white/95 backdrop-blur-md border border-[#E7E1D8] hover:border-[#B84321] text-[#1C1917] hover:text-[#B84321] flex items-center justify-center shadow-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
-            >
-              <Send className="h-4 w-4" />
-            </a>
-          )}
-        </div>
-      )}
 
       <Modal
         open={open}
@@ -285,38 +280,38 @@ export function QuickOrderProvider({
           </div>
         ) : (
           <div className="space-y-6">
-            {(links.telegramUrl || links.whatsappUrl || links.phone) && (
-              <div className="pb-5 border-b border-[#E7E1D8] flex flex-wrap items-center justify-between gap-3">
+            {(validTelegram || validWhatsapp || validPhone) && (
+              <div className="pb-5 border-b border-[#E7DDD2] flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[#57534E]">
                   ترجیح می‌دهید مستقیم پیام بدهید؟
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
-                  {links.telegramUrl && (
+                  {validTelegram && (
                     <a
-                      href={links.telegramUrl}
+                      href={validTelegram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7E1D8] hover:border-[#B84321]/50 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#B84321]/50 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
                     >
                       <Send className="h-3.5 w-3.5 text-[#B84321]" />
                       <span>تلگرام</span>
                     </a>
                   )}
-                  {links.whatsappUrl && (
+                  {validWhatsapp && (
                     <a
-                      href={links.whatsappUrl}
+                      href={validWhatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7E1D8] hover:border-emerald-500/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-emerald-500/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-emerald-700" />
                       <span>واتساپ</span>
                     </a>
                   )}
-                  {links.phone && (
+                  {validPhone && (
                     <a
-                      href={`tel:${links.phone}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7E1D8] hover:border-[#0F766E]/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      href={`tel:${validPhone}`}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#0F766E]/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#0F766E]" />
                       <span>تماس</span>
@@ -341,21 +336,23 @@ export function QuickOrderProvider({
                   htmlFor="qo-scenario"
                   className="block text-sm font-bold text-[#1C1917] mb-2"
                 >
-                  الان در چه مرحله‌ای هستید؟
+                  الان در چه موقعیتی هستید؟
                 </label>
                 <select
                   id="qo-scenario"
-                  value={form.scenario}
-                  onChange={(e) => setForm({ ...form, scenario: e.target.value })}
-                  className="w-full rounded-xl bg-white border border-[#E7E1D8] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
+                  value={form.stageId}
+                  onChange={(e) =>
+                    setForm({ ...form, stageId: e.target.value as OrderStageId })
+                  }
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
                 >
-                  {PROJECT_SCENARIOS.map((opt) => (
+                  {ORDER_STAGES.map((opt) => (
                     <option
                       key={opt.id}
-                      value={opt.value}
+                      value={opt.id}
                       className="bg-white text-[#1C1917]"
                     >
-                      {opt.value}
+                      {opt.title}
                     </option>
                   ))}
                 </select>
@@ -370,11 +367,11 @@ export function QuickOrderProvider({
                 </label>
                 <select
                   id="qo-platform"
-                  value={form.platform}
-                  onChange={(e) => setForm({ ...form, platform: e.target.value })}
-                  className="w-full rounded-xl bg-white border border-[#E7E1D8] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
+                  value={form.product}
+                  onChange={(e) => setForm({ ...form, product: e.target.value })}
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
                 >
-                  {PLATFORM_OPTIONS.map((opt) => (
+                  {ORDER_PRODUCTS.map((opt) => (
                     <option
                       key={opt}
                       value={opt}
@@ -399,6 +396,7 @@ export function QuickOrderProvider({
                     type="text"
                     required
                     minLength={2}
+                    maxLength={120}
                     autoComplete="name"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "qo-name-error" : undefined}
@@ -411,7 +409,7 @@ export function QuickOrderProvider({
                     className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
                       errors.name
                         ? "border-rose-500 focus-visible:border-rose-500"
-                        : "border-[#E7E1D8] focus-visible:border-[#B84321]"
+                        : "border-[#E7DDD2] focus-visible:border-[#B84321]"
                     }`}
                   />
                   {errors.name && (
@@ -432,6 +430,7 @@ export function QuickOrderProvider({
                     type="text"
                     required
                     minLength={3}
+                    maxLength={160}
                     autoComplete="tel"
                     dir="ltr"
                     aria-invalid={Boolean(errors.contactInfo)}
@@ -447,7 +446,7 @@ export function QuickOrderProvider({
                     className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] text-left tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
                       errors.contactInfo
                         ? "border-rose-500 focus-visible:border-rose-500"
-                        : "border-[#E7E1D8] focus-visible:border-[#B84321]"
+                        : "border-[#E7DDD2] focus-visible:border-[#B84321]"
                     }`}
                   />
                   {errors.contactInfo && (
@@ -468,11 +467,22 @@ export function QuickOrderProvider({
                 <textarea
                   id="qo-message"
                   rows={3}
+                  maxLength={3500}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "qo-message-error" : undefined}
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  onChange={(e) => {
+                    setForm({ ...form, message: e.target.value });
+                    if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                  }}
                   placeholder="مثلاً: یک اپلیکیشن سفارش آنلاین می‌خواهم..."
-                  className="w-full rounded-xl bg-white border border-[#E7E1D8] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#78716C] resize-none transition-colors duration-200"
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#78716C] resize-none transition-colors duration-200"
                 />
+                {errors.message && (
+                  <p id="qo-message-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <Button type="submit" size="lg" loading={submitting} className="w-full">

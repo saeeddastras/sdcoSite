@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { ArrowUpLeft, TrendingUp, ArrowLeft, FolderKanban } from "lucide-react";
 import type { Project } from "@prisma/client";
-import { parseTechStack } from "@/lib/format";
+import { parseTechStack, toPersianDigits } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
 import { useQuickOrder } from "@/components/public/QuickOrderModal";
-import { PLATFORM_OPTIONS, PROJECT_SCENARIOS } from "@/lib/scenarios";
 
 interface PortfolioSectionProps {
   projects: Project[];
@@ -24,34 +23,34 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
   return (
     <section
       id="portfolio"
-      className="py-14 sm:py-16 border-b border-[#E7DDD2] studio-bg-clean"
+      className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-clean"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-10 w-10 rounded-2xl bg-[#0F766E]/10 border border-[#0F766E]/20 text-[#0F766E] flex items-center justify-center shrink-0">
+            <span className="h-11 w-11 rounded-2xl bg-[#0F766E]/10 border border-[#0F766E]/20 text-[#0F766E] flex items-center justify-center shrink-0">
               <FolderKanban className="h-5 w-5" />
             </span>
-            <div>
-              <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold text-[#1C1917] leading-[1.3]">
+            <div className="space-y-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
                 پروژه‌های منتخب
               </h2>
-              <p className="text-xs text-[#57534E]">محصولات واقعی در دست کاربران</p>
+              <p className="text-sm text-[#57534E] leading-[1.6]">محصولات واقعی در دست کاربران</p>
             </div>
           </div>
           <Badge variant="cyan" className="tabular-nums">
-            {projects.length} پروژه فعال
+            {toPersianDigits(projects.length)} پروژه فعال
           </Badge>
         </div>
 
         {projects.length === 0 ? (
-          <div className="rounded-3xl bg-white/85 backdrop-blur-md border border-[#E7DDD2] p-8 text-center space-y-4">
+          <div className="rounded-3xl bg-white border border-[#E7DDD2] p-8 text-center space-y-4">
             <p className="text-sm font-bold text-[#1C1917]">
               نمونه‌کارها در حال به‌روزرسانی هستند
             </p>
             <button
               type="button"
-              onClick={() => openOrderModal({ scenario: PROJECT_SCENARIOS[3].value })}
+              onClick={() => openOrderModal({ stageId: "just-explore" })}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-xs px-5 py-2.5 min-h-[44px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
             >
               <span>درخواست دمو</span>
@@ -59,7 +58,7 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project, idx) => {
               const stack = parseTechStack(project.techStack).slice(0, 3);
               const fallbackImage =
@@ -69,11 +68,11 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
               return (
                 <article
                   key={project.id}
-                  className="group flex flex-col rounded-3xl bg-white/90 backdrop-blur-md border border-[#E7DDD2] overflow-hidden hover:border-[#B84321]/45 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_rgba(28,25,23,0.12)] transition-all duration-200"
+                  className="group flex flex-col rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden hover:border-[#B84321]/45 transition-colors duration-200"
                 >
                   <Link
                     href={`/portfolio/${project.slug}`}
-                    className="relative block aspect-[16/10] overflow-hidden border-b border-[#E7DDD2] bg-[#F3ECE2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B84321]"
+                    className="relative block aspect-[16/10] overflow-hidden border-b border-[#E7DDD2] bg-[#F6EFE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B84321]"
                   >
                     <img
                       src={imageSrc}
@@ -84,19 +83,8 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
                     />
                   </Link>
 
-                  <div className="p-5 flex flex-col flex-1">
-                    <div className="flex flex-wrap gap-1.5 mb-2.5" dir="ltr">
-                      {stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FAF6F0] border border-[#E7DDD2] text-[#57534E]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h3 className="text-sm sm:text-[15px] font-bold text-[#1C1917] mb-1.5 leading-snug group-hover:text-[#B84321] transition-colors duration-200 line-clamp-1">
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-base font-bold text-[#1C1917] mb-2 leading-[1.5] group-hover:text-[#B84321] transition-colors duration-200 line-clamp-2 min-h-[48px]">
                       <Link
                         href={`/portfolio/${project.slug}`}
                         className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
@@ -105,40 +93,30 @@ export function PortfolioSection({ projects }: PortfolioSectionProps) {
                       </Link>
                     </h3>
 
-                    <p className="text-xs text-[#57534E] leading-6 mb-4 line-clamp-1">
+                    <p className="text-sm text-[#57534E] leading-[1.7] mb-4 line-clamp-2">
                       {project.summary}
                     </p>
 
-                    <div className="mt-auto pt-3 border-t border-[#E7DDD2] mb-4 flex items-center gap-2">
-                      <TrendingUp className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-                      <p className="text-xs font-semibold text-emerald-900 line-clamp-1 tabular-nums">
+                    <div className="mt-auto pt-3 border-t border-[#E7DDD2] mb-3 flex items-start gap-2">
+                      <TrendingUp className="h-4 w-4 text-emerald-700 shrink-0 mt-1" />
+                      <p className="text-xs sm:text-[13px] font-semibold text-emerald-900 line-clamp-2 leading-[1.6] tabular-nums">
                         {project.result}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <Link
-                        href={`/portfolio/${project.slug}`}
-                        className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#1C1917] hover:bg-[#C24927] text-white py-2 px-3 min-h-[44px] text-xs font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
-                      >
-                        <span>مشاهده</span>
-                        <ArrowUpLeft className="h-3.5 w-3.5" />
-                      </Link>
+                    {stack.length > 0 && (
+                      <div className="mb-4 text-xs text-[#57534E] truncate" dir="ltr">
+                        <bdi dir="ltr">{stack.join(" · ")}</bdi>
+                      </div>
+                    )}
 
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openOrderModal({
-                            scenario: PROJECT_SCENARIOS[1].value,
-                            platform: PLATFORM_OPTIONS[0],
-                            note: `سلام، قصد سفارش پروژه‌ای مشابه «${project.title}» را دارم.`,
-                          })
-                        }
-                        className="inline-flex items-center justify-center rounded-xl bg-[#FAF6F0] hover:bg-[#EFE6DC] border border-[#E7DDD2] py-2 px-3.5 min-h-[44px] text-xs font-bold text-[#B84321] hover:text-[#1C1917] transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
-                      >
-                        سفارش مشابه
-                      </button>
-                    </div>
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1C1917] hover:bg-[#C24927] text-white py-2.5 px-4 min-h-[44px] text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                    >
+                      <span>مشاهده جزئیات پروژه</span>
+                      <ArrowUpLeft className="h-4 w-4" />
+                    </Link>
                   </div>
                 </article>
               );

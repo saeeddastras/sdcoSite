@@ -62,11 +62,17 @@ export const experienceSchema = z.object({
 });
 
 export const testimonialSchema = z.object({
-  authorName: z.string().trim().min(2, "نام کارفرما الزامی است"),
-  authorRole: z.string().trim().min(2, "سمت کارفرما الزامی است"),
-  quote: z.string().trim().min(10, "متن نظر حداقل ۱۰ کاراکتر باشد"),
+  authorName: z.string().trim().min(2, "نام کارفرما الزامی است").max(100),
+  authorRole: z.string().trim().min(2, "سمت کارفرما الزامی است").max(120),
+  quote: z.string().trim().min(10, "متن نظر حداقل ۱۰ کاراکتر باشد").max(1000),
   avatarUrl: optionalUrlOrPath,
   published: z.boolean().optional().default(true),
+});
+
+export const publicTestimonialSchema = z.object({
+  authorName: z.string().trim().min(2, "لطفاً نام خود را وارد کنید (حداقل ۲ حرف).").max(100),
+  authorRole: z.string().trim().min(2, "لطفاً نام کسب‌وکار یا سمت خود را وارد کنید.").max(120),
+  quote: z.string().trim().min(10, "لطفاً دیدگاه خود را بنویسید (حداقل ۱۰ کاراکتر).").max(1000),
 });
 
 export const estimatorDataSchema = z
@@ -118,9 +124,6 @@ export const siteSettingsSchema = z.object({
   headline: z.string().trim().min(10, "تیتر اصلی الزامی است"),
   shortBio: z.string().trim().min(10, "معرفی کوتاه الزامی است"),
   longBio: z.string().trim().min(20, "داستان کامل‌تر الزامی است"),
-  availabilityStatus: z.boolean(),
-  availabilityText: z.string().trim().min(3, "متن وضعیت پذیرش پروژه الزامی است").max(180),
-  nowText: z.string().trim().min(5, "متن وضعیت فعلی الزامی است"),
   leadMagnetTitle: z.string().trim().min(5, "عنوان فایل/چک‌لیست رایگان الزامی است").max(220),
   leadMagnetUrl: optionalUrlOrPath,
   telegramUrl: optionalUrlOrPath,
@@ -128,12 +131,6 @@ export const siteSettingsSchema = z.object({
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   githubUrl: optionalUrlOrPath,
   linkedinUrl: optionalUrlOrPath,
-});
-
-export const quickStatusSchema = z.object({
-  availabilityStatus: z.boolean(),
-  availabilityText: z.string().trim().min(3).max(180).optional(),
-  nowText: z.string().trim().min(5, "متن وضعیت فعلی نمی‌تواند خالی باشد"),
 });
 
 export function slugifyEnglish(input: string): string {

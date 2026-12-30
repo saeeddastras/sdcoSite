@@ -1,27 +1,23 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma, type SiteSettings } from "@prisma/client";
 import type { z } from "zod";
-import type { siteSettingsSchema, quickStatusSchema } from "@/lib/validators";
+import type { siteSettingsSchema } from "@/lib/validators";
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 1,
   brandName: "سعید دسترس",
   heroImageUrl: "/images/founder-brand.jpg",
   headline:
-    "طراحی و مهندسی اپلیکیشن‌های موبایل (Flutter و Android) با تمرکز بر سرعت، مقیاس‌پذیری و کارکرد آفلاین",
+    "اپلیکیشن موبایل و وب‌سایت کسب‌وکارتان را بدون ریسک و با کیفیت مهندسی بسازید",
   shortBio:
-    "برنامه‌نویس ارشد موبایل با بیش از ۶ سال تجربه تخصصی در ساخت اپلیکیشن‌های سازمانی و استارتاپی با Flutter، Dart و اندروید نیتیو (Kotlin / Java). تمرکز من بر معماری تمیز (Clean Architecture)، پایداری بالای ۹۹.۸٪ و تحویل مرحله‌ای بدون ریسک است.",
+    "من سعید دسترس هستم؛ طراح و سازنده وب‌سایت، اپلیکیشن موبایل و سیستم‌های اختصاصی با بیش از ۱۰ سال تجربه. مستقیماً با شما کار می‌کنم تا بدون پیچیدگی‌های شرکت‌های سنتی، محصولی سریع، پایدار و آماده رشد در بازار بسازیم.",
   longBio:
-    "مسیر مهندسی من از توسعه نیتیو اندروید (Java و Kotlin) آغاز شد و در سال‌های اخیر با تمرکز عمیق بر اکوسیستم Flutter، طراحی سیستم‌های Offline-First و دیتابیس‌های محلی SQLite / Drift ادامه پیدا کرد. در طول این سال‌ها به شرکت‌های پخش سازمانی، استارتاپ‌های SaaS و تیم‌های محصول کمک کرده‌ام ایده‌های پیچیده خود را به اپلیکیشن‌هایی سریع، قابل نگهداری و آماده رشد تبدیل کنند.\n\nباور من این است که یک اپلیکیشن موفق فقط ظاهر زیبا نیست؛ بلکه باید در شرایط شبکه ضعیف بدون خطا کار کند، کدبیس آن توسط تیم داخلی کارفرما به‌سادگی توسعه یابد و خروجی آن به‌صورت شفاف و مرحله‌ای (Milestone-Based) در اختیار کسب‌وکار قرار گیرد.",
-  availabilityStatus: true,
-  availabilityText: "آماده پذیرش پروژه جدید • مشهد / ریموت",
-  nowText:
-    "در حال بهینه‌سازی موتور همگام‌سازی آفلاین (Offline Sync Engine) برای یک سامانه پخش سازمانی با Flutter و پذیرش ۱ پروژه جدید برای فصل پیشِ رو.",
+    "بیش از ۱۰ سال است که به‌صورت تخصصی وب‌سایت‌های اختصاصی، اپلیکیشن‌های موبایل و سیستم‌های نرم‌افزاری متناسب با نیاز کسب‌وکارها می‌سازم. در کار با من خبری از مدیر پروژه واسطه، جلسات فرسایشی و قالب‌های آماده نیست؛ خودم طراحی، ساخت و تحویل مرحله‌ای محصول شما را تا راه‌اندازی نهایی انجام می‌دهم.",
   leadMagnetTitle: "چک‌لیست رایگان ۷ نکته طلایی قبل از سفارش ساخت اپلیکیشن موبایل",
-  leadMagnetUrl: "#contact",
+  leadMagnetUrl: "",
   telegramUrl: "https://t.me/saeeddastras",
-  whatsappUrl: "https://wa.me/989150000000",
-  phone: "09150000000",
+  whatsappUrl: "",
+  phone: "",
   githubUrl: "https://github.com/saeeddastras",
   linkedinUrl: "https://linkedin.com/in/saeeddastras",
   estimatorConfig: null,
@@ -53,9 +49,6 @@ export async function updateSiteSettings(
     headline: data.headline,
     shortBio: data.shortBio,
     longBio: data.longBio,
-    availabilityStatus: data.availabilityStatus,
-    availabilityText: data.availabilityText,
-    nowText: data.nowText,
     leadMagnetTitle: data.leadMagnetTitle,
     leadMagnetUrl: data.leadMagnetUrl || null,
     telegramUrl: data.telegramUrl || null,
@@ -69,26 +62,5 @@ export async function updateSiteSettings(
     where: { id: 1 },
     update: payload,
     create: { id: 1, ...payload },
-  });
-}
-
-export async function updateQuickStatus(
-  data: z.infer<typeof quickStatusSchema>
-): Promise<SiteSettings> {
-  const current = await getSiteSettings();
-  return prisma.siteSettings.upsert({
-    where: { id: 1 },
-    update: {
-      availabilityStatus: data.availabilityStatus,
-      availabilityText: data.availabilityText ?? current.availabilityText,
-      nowText: data.nowText,
-    },
-    create: {
-      ...DEFAULT_SITE_SETTINGS,
-      estimatorConfig: Prisma.JsonNull,
-      availabilityStatus: data.availabilityStatus,
-      availabilityText: data.availabilityText ?? DEFAULT_SITE_SETTINGS.availabilityText,
-      nowText: data.nowText,
-    },
   });
 }

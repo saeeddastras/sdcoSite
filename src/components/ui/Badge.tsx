@@ -3,8 +3,8 @@ import * as React from "react";
 type BadgeVariant = "default" | "indigo" | "cyan" | "emerald" | "amber" | "red";
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: "bg-[#F3EFE8] text-[#57534E] border-[#E7E1D8]",
-  indigo: "bg-[#D95D39]/12 text-[#9A3412] border-[#D95D39]/25",
+  default: "bg-[#F6EFE6] text-[#57534E] border-[#E7DDD2]",
+  indigo: "bg-[#C24927]/10 text-[#9A3412] border-[#C24927]/25",
   cyan: "bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/25",
   emerald: "bg-emerald-50 text-emerald-800 border-emerald-200",
   amber: "bg-amber-50 text-amber-800 border-amber-200",

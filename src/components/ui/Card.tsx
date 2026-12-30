@@ -7,9 +7,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({ interactive = false, className = "", children, ...props }: CardProps) {
   return (
     <div
-      className={`rounded-2xl bg-white border border-[#E7E1D8] ${
+      className={`rounded-2xl bg-white border border-[#E7DDD2] ${
         interactive
-          ? "transition-all duration-200 hover:border-[#D95D39]/40 hover:shadow-[0_18px_40px_-18px_rgba(28,25,23,0.14)]"
+          ? "transition-all duration-200 hover:border-[#C24927]/45"
           : ""
       } ${className}`}
       {...props}

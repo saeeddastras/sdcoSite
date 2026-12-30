@@ -29,7 +29,10 @@ export function Modal({
 }: ModalProps) {
   const titleId = React.useId();
   const panelRef = React.useRef<HTMLDivElement>(null);
+  const bodyRef = React.useRef<HTMLDivElement>(null);
   const previousFocusRef = React.useRef<HTMLElement | null>(null);
+  const onCloseRef = React.useRef(onClose);
+  onCloseRef.current = onClose;
 
   React.useEffect(() => {
     if (!open) return;
@@ -38,20 +41,22 @@ export function Modal({
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.requestAnimationFrame(() => {
+      const body = bodyRef.current;
       const panel = panelRef.current;
-      if (!panel) return;
-      const focusables = panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
-      if (focusables.length > 0) {
-        focusables[0].focus();
-      } else {
-        panel.focus();
+      if (body) {
+        const bodyFocusables = body.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+        if (bodyFocusables.length > 0) {
+          bodyFocusables[0].focus();
+          return;
+        }
       }
+      panel?.focus();
     });
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -93,7 +98,7 @@ export function Modal({
       document.body.style.overflow = "";
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -108,10 +113,10 @@ export function Modal({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className={`relative w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF8F5] border border-[#E7E1D8] p-6 sm:p-8 shadow-2xl text-[#1C1917] focus:outline-none`}
+        className={`relative w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-3xl bg-[#FAF6F0] border border-[#E7DDD2] p-6 sm:p-8 shadow-2xl text-[#1C1917] focus:outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#E7E1D8]">
+        <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-[#E7DDD2]">
           {title ? (
             <h3 id={titleId} className="text-lg font-extrabold text-[#1C1917]">
               {title}
@@ -123,12 +128,12 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="بستن"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#57534E] hover:bg-[#EFE9E0] hover:text-[#1C1917] transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#57534E] hover:bg-[#F6EFE6] hover:text-[#1C1917] transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        {children}
+        <div ref={bodyRef}>{children}</div>
       </div>
     </div>
   );
