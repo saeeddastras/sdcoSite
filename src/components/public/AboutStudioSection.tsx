@@ -77,17 +77,17 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
       id="about"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-clean"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-8">
         {/* Section Header */}
         <div className="flex items-center gap-3">
-          <span className="h-11 w-11 rounded-2xl bg-[#F9EDE4] border border-[#ECCFBC] text-[#C24927] flex items-center justify-center shrink-0">
+          <span className="h-11 w-11 rounded-2xl bg-[#FDF2EE] border border-[#E54D32]/20 text-[#E54D32] flex items-center justify-center shrink-0">
             <UserCheck className="h-5 w-5" />
           </span>
           <div className="min-w-0 space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
               درباره من
             </h2>
-            <p className="text-sm text-[#57534E] leading-[1.6]">
+            <p className="text-sm text-[#4B5563] leading-[1.6]">
               همکاری مستقیم و بدون واسطه برای ساخت سایت، اپلیکیشن و سیستم اختصاصی شما
             </p>
           </div>
@@ -97,8 +97,8 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Right Column (RTL Start): Framed Card with Studio Photo & Personal Summary */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden">
-              <div className="relative aspect-[16/10] w-full bg-[#F3ECE2] border-b border-[#E7DDD2] overflow-hidden">
+            <div className="rounded-3xl bg-white border border-[#E7DDD2] shadow-[0_8px_30px_rgba(0,0,0,0.03)] overflow-hidden">
+              <div className="relative aspect-[16/10] w-full bg-[#F6EFE6] border-b border-[#E7DDD2] overflow-hidden">
                 <img
                   src="/images/hero-studio.jpg"
                   alt={`محیط کار و طراحی وب‌سایت و اپلیکیشن موبایل ${settings.brandName}`}
@@ -111,21 +111,21 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
               <div className="p-6 space-y-4">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-base font-bold text-[#1C1917]">
+                    <div className="text-base font-bold text-[#111827]">
                       {settings.brandName}
                     </div>
-                    <span className="text-xs font-bold text-[#9A3412] bg-[#FAF2EB] border border-[#ECCFBC] px-3 py-1 rounded-full">
+                    <span className="text-xs font-bold text-[#B43820] bg-[#FDF2EE] border border-[#E54D32]/20 px-3 py-1 rounded-full">
                       سایت، اپلیکیشن و سیستم اختصاصی
                     </span>
                   </div>
-                  <p className="text-sm text-[#57534E] leading-[1.6]">
-                    طراحی و ساخت محصولات دیجیتال متناسب با نیاز هر کسب‌وکار
+                  <p className="text-sm text-[#4B5563] leading-[1.6]">
+                    طراحی و ساخت محصولات دیجیتال متناسب با نیاز واقعی کسب‌وکار
                   </p>
                 </div>
 
                 {/* Personal Summary */}
                 <div className="pt-4 border-t border-[#E7DDD2] space-y-2">
-                  <p className="text-[15px] text-[#292524] leading-[1.85] text-pretty">
+                  <p className="text-[15px] text-[#334155] leading-[1.85] text-pretty">
                     {renderWithBdi(settings.shortBio)}
                   </p>
 
@@ -136,7 +136,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                         aria-expanded={showLongBio}
                         aria-controls="studio-long-bio"
                         onClick={() => setShowLongBio((v) => !v)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-[#B84321] hover:text-[#1C1917] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-[#D13E24] hover:text-[#111827] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32]"
                       >
                         <span>{showLongBio ? "بستن معرفی کامل" : "ادامه معرفی و سوابق"}</span>
                         <ChevronDown
@@ -148,7 +148,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       {showLongBio && (
                         <p
                           id="studio-long-bio"
-                          className="mt-2 pt-3 border-t border-[#E7DDD2] text-sm text-[#44403C] leading-[1.8] text-pretty"
+                          className="mt-2 pt-3 border-t border-[#E7DDD2] text-sm text-[#4B5563] leading-[1.8] text-pretty"
                         >
                           {renderWithBdi(settings.longBio)}
                         </p>
@@ -164,11 +164,11 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       <div key={fact.label} className="space-y-1">
                         <div className="flex items-center gap-1.5 text-[#0F766E]">
                           <Icon className="h-4 w-4 shrink-0" />
-                          <span className="text-base font-bold text-[#1C1917]">
+                          <span className="text-base font-bold text-[#111827]">
                             {fact.value}
                           </span>
                         </div>
-                        <div className="text-xs text-[#57534E] leading-tight">
+                        <div className="text-xs text-[#4B5563] leading-tight">
                           {fact.label}
                         </div>
                       </div>
@@ -182,10 +182,10 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
           {/* Left Column (RTL End): Collaboration Benefits & Actions */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
             <div className="space-y-2">
-              <h3 className="text-lg sm:text-xl font-bold text-[#1C1917] leading-[1.4]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#111827] leading-[1.4]">
                 مزایای همکاری مستقیم با من
               </h3>
-              <p className="text-sm sm:text-[15px] text-[#57534E] leading-[1.8] max-w-2xl text-pretty">
+              <p className="text-sm sm:text-[15px] text-[#4B5563] leading-[1.8] max-w-2xl text-pretty">
                 اینجا خبری از پیچیدگی شرکت‌های شلوغ یا پکیج‌های آماده نیست؛ کار را
                 گام‌به‌گام، شفاف و دقیقاً متناسب با شرایط کسب‌وکار خودتان پیش می‌بریم.
               </p>
@@ -196,12 +196,12 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                 const Icon = item.icon;
                 return (
                   <li key={item.title} className="py-4 flex items-start gap-3.5">
-                    <Icon className="h-5 w-5 text-[#C24927] shrink-0 mt-0.5" />
+                    <Icon className="h-5 w-5 text-[#E54D32] shrink-0 mt-0.5" />
                     <div className="min-w-0 space-y-1">
-                      <h4 className="text-sm sm:text-[15px] font-bold text-[#1C1917] leading-[1.4]">
+                      <h4 className="text-sm sm:text-[15px] font-bold text-[#111827] leading-[1.4]">
                         {item.title}
                       </h4>
-                      <p className="text-sm text-[#57534E] leading-[1.75] text-pretty">{item.desc}</p>
+                      <p className="text-sm text-[#4B5563] leading-[1.75] text-pretty">{item.desc}</p>
                     </div>
                   </li>
                 );
@@ -214,7 +214,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
               settings.linkedinUrl ||
               settings.githubUrl) && (
               <div className="space-y-3">
-                <div className="text-sm font-bold text-[#57534E]">
+                <div className="text-sm font-bold text-[#4B5563]">
                   راه‌های ارتباط مستقیم:
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
@@ -223,9 +223,9 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       href={settings.telegramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#1C1917] hover:text-[#B84321] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] rounded-lg"
+                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#111827] hover:text-[#D13E24] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] rounded-lg"
                     >
-                      <Send className="h-4 w-4 text-[#C24927]" />
+                      <Send className="h-4 w-4 text-[#E54D32]" />
                       <span>تلگرام</span>
                     </a>
                   )}
@@ -234,7 +234,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       href={settings.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#1C1917] hover:text-emerald-700 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] rounded-lg"
+                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#111827] hover:text-emerald-700 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] rounded-lg"
                     >
                       <MessageCircle className="h-4 w-4 text-emerald-700" />
                       <span>واتساپ</span>
@@ -243,7 +243,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                   {settings.phone && (
                     <a
                       href={`tel:${settings.phone}`}
-                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#1C1917] hover:text-[#0F766E] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] rounded-lg"
+                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#111827] hover:text-[#0F766E] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] rounded-lg"
                     >
                       <Phone className="h-4 w-4 text-[#0F766E]" />
                       <span dir="ltr" className="tabular-nums">
@@ -257,9 +257,9 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="لینکدین"
-                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#1C1917] hover:text-[#B84321] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] rounded-lg"
+                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#111827] hover:text-[#D13E24] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] rounded-lg"
                     >
-                      <Linkedin className="h-4 w-4 text-[#57534E]" />
+                      <Linkedin className="h-4 w-4 text-[#4B5563]" />
                       <span>لینکدین</span>
                     </a>
                   )}
@@ -269,9 +269,9 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="گیت‌هاب"
-                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#1C1917] hover:text-[#B84321] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] rounded-lg"
+                      className="inline-flex items-center gap-2 py-2 min-h-[44px] text-sm font-bold text-[#111827] hover:text-[#D13E24] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] rounded-lg"
                     >
-                      <Github className="h-4 w-4 text-[#57534E]" />
+                      <Github className="h-4 w-4 text-[#4B5563]" />
                       <span>گیت‌هاب</span>
                     </a>
                   )}
@@ -288,7 +288,7 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
                     note: "سلام، بعد از خواندن بخش درباره من مایل به گفتگوی مستقیم درباره پروژه‌ام هستم.",
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D13E24] hover:bg-[#B8321B] text-white font-bold text-sm px-6 py-3 min-h-[48px] shadow-[0_8px_20px_rgba(229,77,50,0.22)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 <span>گفتگوی مستقیم درباره پروژه</span>
                 <ArrowLeft className="h-4 w-4 shrink-0" />
@@ -296,10 +296,10 @@ export function AboutStudioSection({ settings }: AboutStudioSectionProps) {
 
               <Link
                 href="#services"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#B84321]/45 px-6 py-3 min-h-[48px] text-sm font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#D6CFC4] px-6 py-3 min-h-[48px] text-sm font-bold text-[#111827] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32]"
               >
                 <span>ببینید چه می‌سازم</span>
-                <ArrowLeft className="h-4 w-4 text-[#C24927]" />
+                <ArrowLeft className="h-4 w-4 text-[#E54D32]" />
               </Link>
             </div>
           </div>

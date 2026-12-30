@@ -116,18 +116,18 @@ export function ServicesBento() {
       id="services"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-mesh"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-10">
         {/* Section Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-11 w-11 rounded-2xl bg-[#C24927]/10 border border-[#C24927]/20 text-[#C24927] flex items-center justify-center shrink-0">
+            <span className="h-11 w-11 rounded-2xl bg-[#FDF2EE] border border-[#ECCFBC] text-[#D13E24] flex items-center justify-center shrink-0">
               <Compass className="h-5 w-5" />
             </span>
             <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
                 چه می‌سازم؟
               </h2>
-              <p className="text-sm text-[#57534E] leading-[1.6] text-pretty">
+              <p className="text-sm text-[#4B5563] leading-[1.6] text-pretty">
                 محصول آماده نمی‌فروشم؛ سایت، اپلیکیشن یا سیستم را به سفارش خودتان می‌سازم
               </p>
             </div>
@@ -142,9 +142,9 @@ export function ServicesBento() {
                 note: "هیچ آشنایی فنی ندارم و می‌خواهم راهنمایی‌ام کنید از کجا شروع کنم.",
               })
             }
-            className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#B84321]/45 px-5 py-2.5 min-h-[44px] text-sm font-bold text-[#1C1917] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+            className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#D13E24]/45 px-5 py-2.5 min-h-[44px] text-sm font-bold text-[#111827] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
           >
-            <MessageCircleQuestion className="h-4 w-4 text-[#C24927] shrink-0" />
+            <MessageCircleQuestion className="h-4 w-4 text-[#D13E24] shrink-0" />
             <span>نمی‌دانم از کجا شروع کنم</span>
           </button>
         </div>
@@ -152,7 +152,7 @@ export function ServicesBento() {
         {/* Asymmetric Layout: Solo Guide Anchor (5 cols) + 3 Comprehensive Cards (7 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Right Column (RTL Start): Custom-Built Clarity & Small Business Guide */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#1C1917] text-[#FAF6F0] p-6 sm:p-8 flex flex-col justify-between gap-6 border border-[#292524]">
+          <div className="lg:col-span-5 rounded-3xl bg-[#111827] text-[#FAF6F0] p-6 sm:p-8 flex flex-col justify-between gap-6 border border-[#1E293B]">
             <div className="space-y-4">
               <div className="text-xs font-bold text-[#FBBF24]">
                 طراحی و ساخت ۱۰۰٪ سفارشی
@@ -203,7 +203,7 @@ export function ServicesBento() {
                     note: "کسب‌وکارم را می‌خواهم آنلاین و منظم کنم؛ برای انتخاب بهترین مسیر راهنمایی می‌خواهم.",
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D13E24] hover:bg-[#B8321B] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
               >
                 <span>درخواست مشاوره رایگان و شفاف</span>
                 <ArrowLeft className="h-4 w-4 shrink-0" />
@@ -218,18 +218,18 @@ export function ServicesBento() {
               return (
                 <article
                   key={service.id}
-                  className="group rounded-3xl bg-white border border-[#E7DDD2] hover:border-[#B84321]/45 p-5 transition-colors duration-200 flex flex-col justify-between gap-3.5"
+                  className="group rounded-3xl bg-white border border-[#E7DDD2] hover:border-[#D13E24]/45 p-5 transition-colors duration-200 flex flex-col justify-between gap-3.5"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="h-10 w-10 rounded-xl bg-[#FAF2EB] text-[#C24927] group-hover:bg-[#C24927] group-hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0">
+                      <span className="h-10 w-10 rounded-xl bg-[#FDF2EE] text-[#D13E24] group-hover:bg-[#D13E24] group-hover:text-white flex items-center justify-center transition-colors duration-200 shrink-0">
                         <Icon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
-                        <h3 className="text-base font-bold text-[#1C1917] leading-[1.35]">
+                        <h3 className="text-base font-bold text-[#111827] leading-[1.35]">
                           {service.title}
                         </h3>
-                        <p className="text-xs sm:text-[13px] text-[#57534E] leading-[1.6]">
+                        <p className="text-xs sm:text-[13px] text-[#4B5563] leading-[1.6]">
                           {service.subtitle}
                         </p>
                       </div>
@@ -244,7 +244,7 @@ export function ServicesBento() {
                           note: service.note,
                         })
                       }
-                      className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#C24927] hover:bg-[#A93C1E] active:scale-[0.98] text-xs font-bold text-white transition-all duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] focus-visible:ring-offset-2"
+                      className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#D13E24] hover:bg-[#B8321B] active:scale-[0.98] text-xs font-bold text-white transition-all duration-200 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] focus-visible:ring-offset-2"
                     >
                       <span>{service.ctaLabel}</span>
                       <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:-translate-x-0.5 shrink-0" />
@@ -258,7 +258,7 @@ export function ServicesBento() {
                       return (
                         <li
                           key={feat.label}
-                          className="flex items-center gap-2.5 text-[13px] font-medium text-[#292524] min-w-0"
+                          className="flex items-center gap-2.5 text-[13px] font-medium text-[#1E293B] min-w-0"
                         >
                           <FeatIcon className="h-4 w-4 text-[#0F766E] shrink-0" />
                           <span className="truncate">{feat.label}</span>
@@ -280,11 +280,11 @@ export function ServicesBento() {
                 key={item.title}
                 className="pt-4 first:pt-0 sm:pt-0 border-t first:border-t-0 sm:border-t-0 border-[#E7DDD2] lg:border-l lg:last:border-l-0 lg:border-[#E7DDD2] lg:px-6 lg:first:pr-0 lg:last:pl-0 space-y-1.5"
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-[#1C1917] leading-[1.4]">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#111827] leading-[1.4]">
                   <Check className="h-4 w-4 text-[#0F766E] shrink-0" />
                   <span>{item.title}</span>
                 </div>
-                <p className="text-xs text-[#57534E] leading-[1.6] lg:whitespace-nowrap">
+                <p className="text-xs text-[#4B5563] leading-[1.6] lg:whitespace-nowrap">
                   {item.desc}
                 </p>
               </div>

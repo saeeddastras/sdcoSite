@@ -11,6 +11,7 @@ import {
   Inbox,
   Settings,
   HelpCircle,
+  Image as ImageIcon,
   LogOut,
   ExternalLink,
   Menu,
@@ -31,6 +32,7 @@ const ADMIN_NAV = [
   { href: "/admin/faq", label: "سوالات متداول (FAQ)", icon: HelpCircle },
   { href: "/admin/experience", label: "سوابق و نظرات کارفرماها", icon: Briefcase },
   { href: "/admin/inquiries", label: "درخواست‌های پروژه", icon: Inbox, showBadge: true },
+  { href: "/admin/portrait", label: "پرتره صفحه اول", icon: ImageIcon },
   { href: "/admin/settings", label: "تنظیمات برند و لینک‌ها", icon: Settings },
 ];
 
@@ -68,16 +70,16 @@ export function AdminShell({ brandName, unreadCount, children }: AdminShellProps
             onClick={() => setSidebarOpen(false)}
             className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
               active
-                ? "bg-[#D95D39]/12 text-[#B84321] border border-[#D95D39]/30"
-                : "text-[#57534E] hover:text-[#1C1917] hover:bg-[#FAF8F5] border border-transparent"
+                ? "bg-[#FDF2EE] text-[#D13E24] border border-[#E54D32]/30"
+                : "text-[#4B5563] hover:text-[#111827] hover:bg-slate-50 border border-transparent"
             }`}
           >
             <span className="flex items-center gap-3">
-              <Icon className={`h-4 w-4 ${active ? "text-[#D95D39]" : "text-[#78716C]"}`} />
+              <Icon className={`h-4 w-4 ${active ? "text-[#E54D32]" : "text-slate-500"}`} />
               <span>{item.label}</span>
             </span>
             {item.showBadge && unreadCount > 0 && (
-              <span className="rounded-full bg-[#D95D39] px-2 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded-full bg-[#D13E24] px-2 py-0.5 text-[11px] font-bold text-white">
                 {unreadCount}
               </span>
             )}
@@ -88,12 +90,12 @@ export function AdminShell({ brandName, unreadCount, children }: AdminShellProps
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1C1917] flex">
+    <div className="min-h-screen bg-[#FAFAFC] text-[#111827] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 lg:right-0 bg-white border-l border-[#E7E1D8] p-5">
-        <div className="pb-5 mb-5 border-b border-[#E7E1D8]">
-          <div className="text-base font-extrabold text-[#1C1917]">{brandName}</div>
-          <div className="text-xs text-[#78716C] mt-0.5">پنل مدیریت وب‌سایت</div>
+      <aside className="hidden lg:flex lg:w-68 lg:flex-col lg:fixed lg:inset-y-0 lg:right-0 bg-white border-l border-slate-200 p-5">
+        <div className="pb-5 mb-5 border-b border-slate-200">
+          <div className="text-base font-extrabold text-[#111827]">{brandName}</div>
+          <div className="text-xs text-[#4B5563] mt-0.5">پنل مدیریت استودیو</div>
         </div>
 
         <div className="flex-1 overflow-y-auto">{renderLinks()}</div>

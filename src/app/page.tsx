@@ -8,6 +8,7 @@ import { getSiteUrl } from "@/lib/format";
 import { QuickOrderProvider } from "@/components/public/QuickOrderModal";
 import { Navbar } from "@/components/public/Navbar";
 import { HeroSection } from "@/components/public/HeroSection";
+import { ServicesOverviewStrip } from "@/components/public/ServicesOverviewStrip";
 import { PortfolioSection } from "@/components/public/PortfolioSection";
 import { ServicesBento } from "@/components/public/ServicesBento";
 import { AboutStudioSection } from "@/components/public/AboutStudioSection";
@@ -93,10 +94,11 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <div className="studio-shell min-h-screen bg-[#FAF6F0] text-[#1C1917]">
-        <Navbar brandName={settings.brandName} />
+      <div className="studio-shell min-h-screen bg-[#FAF6F0] text-[#111827]">
+        <Navbar brandName={settings.brandName} brandSubtitle={settings.brandSubtitle} />
         <main id="main-content">
           <HeroSection settings={settings} />
+          <ServicesOverviewStrip />
           <Reveal><AboutStudioSection settings={settings} /></Reveal>
           <Reveal><ServicesBento /></Reveal>
           <Reveal><PortfolioSection projects={showcaseProjects} /></Reveal>

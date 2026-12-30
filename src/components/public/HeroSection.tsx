@@ -2,123 +2,152 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
-import { Send, FolderKanban, ShieldCheck, Zap, Code2, Award } from "lucide-react";
-import type { SiteSettings } from "@prisma/client";
+import { motion, useReducedMotion } from "framer-motion";
+import { Rocket, Send, Play } from "lucide-react";
+import type { StudioSiteSettings } from "@/services/settings.service";
 import { useQuickOrder } from "@/components/public/QuickOrderModal";
+import { HeroPortraitStage } from "@/components/public/HeroPortraitStage";
 
 interface HeroSectionProps {
-  settings: SiteSettings;
+  settings: StudioSiteSettings;
 }
-
-const TRUST_ITEMS = [
-  { icon: ShieldCheck, title: "همکاری مستقیم", subtitle: "بدون مدیر فروش و واسطه" },
-  { icon: Zap, title: "تحویل هفتگی", subtitle: "تست نسخه واقعی هر هفته" },
-  { icon: Code2, title: "مالکیت ۱۰۰٪ کد", subtitle: "تحویل کامل مخزن و پنل" },
-  { icon: Award, title: "۱۰+ سال تجربه", subtitle: "موبایل و وب اختصاصی" },
-];
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function HeroSection({ settings }: HeroSectionProps) {
   const { openOrderModal } = useQuickOrder();
   const prefersReducedMotion = useReducedMotion();
-  const portraitSrc = settings.heroImageUrl || "/images/founder-brand.jpg";
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 140, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 140, damping: 20 });
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-3, 3]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3, -3]);
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
+  const portraitSrc = settings.heroImageUrl || "/images/hero-portrait.jpg";
+  const portraitPosition = settings.heroPortraitPosition || "center top";
+  const portraitScale =
+    typeof settings.heroPortraitScale === "number"
+      ? settings.heroPortraitScale
+      : 1.0;
 
   return (
     <section
       id="top"
-      className="relative warm-hero-bg overflow-x-clip border-b border-[#E7DDD2] -mt-[76px] sm:-mt-[84px] pt-[96px] sm:pt-[116px] pb-10 sm:pb-12"
+      className="relative bg-[#FAF6F0] overflow-x-clip -mt-[76px] sm:-mt-[84px] pt-[98px] sm:pt-[118px] pb-8 sm:pb-10"
     >
-      {/* Static Lightweight Architectural Corner Rings (No Continuous GPU Thrash) */}
+      {/* Ambient Background Shapes (Non-blocking Warm Cream/Sand SVGs) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        {/* Top-right soft warm sand & apricot organic curved blob */}
         <svg
-          className="absolute -top-24 -right-24 w-[420px] h-[420px] text-[#E2CAB9]/65"
-          viewBox="0 0 400 400"
+          viewBox="0 0 600 520"
           fill="none"
+          className="absolute -top-10 -right-16 w-[420px] sm:w-[560px] h-auto"
         >
-          <circle cx="200" cy="200" r="110" stroke="currentColor" strokeWidth="1" />
-          <circle cx="200" cy="200" r="155" stroke="currentColor" strokeWidth="1" />
-          <circle cx="200" cy="200" r="195" stroke="currentColor" strokeWidth="1" />
+          <path
+            d="M350 -40 C480 -30 620 40 620 220 C620 390 480 470 330 430 C210 395 160 280 205 155 C235 70 250 -45 350 -40 Z"
+            fill="rgba(243, 232, 218, 0.72)"
+          />
+          <path
+            d="M175 18 C225 145 140 275 42 355"
+            stroke="rgba(226, 202, 185, 0.6)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M520 12 C455 155 470 280 570 375"
+            stroke="rgba(255, 255, 255, 0.78)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </svg>
 
+        {/* Bottom-left soft warm cream & blush organic rounded blobs */}
         <svg
-          className="absolute -bottom-28 -left-24 w-[440px] h-[440px] text-[#E2CAB9]/60"
-          viewBox="0 0 400 400"
+          viewBox="0 0 620 460"
           fill="none"
+          className="absolute -bottom-16 -left-24 w-[440px] sm:w-[600px] h-auto"
         >
-          <circle cx="200" cy="200" r="100" stroke="currentColor" strokeWidth="1" />
-          <circle cx="200" cy="200" r="145" stroke="currentColor" strokeWidth="1" />
-          <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1" />
+          <path
+            d="M-30 140 C95 75 235 100 320 200 C405 300 410 430 270 460 C130 490 -40 430 -40 290 Z"
+            fill="rgba(243, 232, 218, 0.7)"
+          />
+          <path
+            d="M420 280 C510 255 585 310 595 390 C605 460 510 470 430 445 C365 425 355 300 420 280 Z"
+            fill="rgba(253, 242, 238, 0.65)"
+          />
+        </svg>
+
+        {/* Delicate subtle coral-tinted wave line sweeping behind portrait-to-services transition */}
+        <svg
+          viewBox="0 0 1440 220"
+          fill="none"
+          preserveAspectRatio="none"
+          className="hidden lg:block absolute bottom-6 inset-x-0 w-full h-32 opacity-70"
+        >
+          <path
+            d="M0 175 C 320 75, 640 165, 980 115 C 1200 82, 1340 42, 1440 25"
+            stroke="rgba(229, 77, 50, 0.14)"
+            strokeWidth="1.5"
+          />
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Right Column (RTL Start): Direct Solo Positioning synced with CMS */}
-          <div className="lg:col-span-7 space-y-5 min-w-0 text-center lg:text-right">
+      <div className="relative mx-auto max-w-[1380px] px-3 sm:px-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+          {/* Right Column (RTL Start): Hero Copy & CTAs */}
+          <div className="lg:col-span-6 relative z-20 space-y-5 text-center lg:text-right">
+            {/* Top Blush Tag Pill */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38, ease: EASE_OUT }}
+              className="inline-flex items-center gap-2 rounded-full bg-[#FDF2EE] border border-[#E54D32]/15 px-3.5 py-1.5"
+            >
+              <Rocket className="h-3.5 w-3.5 text-[#E54D32] shrink-0" />
+              <span className="text-xs font-semibold text-[#B43820]">
+                {settings.heroBadge || "مهندسی و توسعه اختصاصی نرم‌افزار"}
+              </span>
+            </motion.div>
+
+            {/* Main 2-Line Heading */}
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, ease: EASE_OUT }}
-              className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#1C1917] leading-[1.35] text-balance"
+              transition={{ duration: 0.42, delay: 0.05, ease: EASE_OUT }}
+              className="space-y-1.5"
             >
-              {settings.headline}
+              <span className="block text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-extrabold text-[#111827] leading-[1.3] tracking-tight">
+                {settings.headline || "توسعه‌دهنده ارشد موبایل و وب"}
+              </span>
+              <span className="block text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black text-[#E54D32] leading-[1.22] tracking-tight">
+                {settings.brandName || "سعید دسترس"}
+              </span>
             </motion.h1>
 
+            {/* 2-Line Formal Personal Intro */}
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.06, ease: EASE_OUT }}
-              className="text-[15px] sm:text-base text-[#57534E] leading-[1.85] max-w-2xl mx-auto lg:mx-0 text-pretty"
+              transition={{ duration: 0.42, delay: 0.1, ease: EASE_OUT }}
+              className="text-[15px] sm:text-base text-[#4B5563] leading-[1.85] max-w-xl mx-auto lg:mx-0 whitespace-pre-line text-pretty"
             >
               {settings.shortBio}
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* CTA Row */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.12, ease: EASE_OUT }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1"
+              transition={{ duration: 0.42, delay: 0.15, ease: EASE_OUT }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-1"
             >
               <motion.button
                 type="button"
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                 onClick={() => openOrderModal()}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] active:bg-[#933217] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1917] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6F0]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D13E24] hover:bg-[#B8321B] active:bg-[#9E2815] text-white font-bold text-sm px-6 py-3 min-h-[48px] shadow-[0_10px_25px_rgba(229,77,50,0.25)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6F0]"
               >
                 <Send className="h-4 w-4 shrink-0" />
-                <span>ثبت سفارش و مشاوره مستقیم</span>
+                <span>ثبت سفارش پروژه</span>
               </motion.button>
 
               <motion.div
@@ -127,113 +156,34 @@ export function HeroSection({ settings }: HeroSectionProps) {
               >
                 <Link
                   href="#portfolio"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white hover:bg-[#FCFAF7] border border-[#E7DDD2] hover:border-[#B84321]/50 text-[#1C1917] font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-white hover:bg-[#FCFAF7] border border-[#E7DDD2] shadow-[0_6px_20px_rgba(28,25,23,0.05)] text-[#111827] font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                 >
-                  <FolderKanban className="h-4 w-4 text-[#B84321] shrink-0" />
+                  <span
+                    aria-hidden="true"
+                    className="h-5 w-5 rounded-md border border-[#E54D32]/65 text-[#E54D32] flex items-center justify-center shrink-0"
+                  >
+                    <Play className="h-2.5 w-2.5 fill-transparent" />
+                  </span>
                   <span>مشاهده نمونه‌کارها</span>
                 </Link>
               </motion.div>
             </motion.div>
           </div>
 
-          {/* Left Column (RTL End): Interactive 3D-Tilt Solo Founder Portrait Card */}
+          {/* Left Column (RTL End): Dynamic Swappable Portrait Stage with Fades & Badges */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
+            className="lg:col-span-6 relative z-10 lg:-ms-8"
           >
-            <div
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-              style={{ perspective: 1100 }}
-              className="w-full max-w-[320px] sm:max-w-[350px]"
-            >
-              <motion.figure
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { rotateX, rotateY, transformStyle: "preserve-3d" }
-                }
-                className="rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden shadow-[0_20px_48px_-22px_rgba(28,25,23,0.16)]"
-              >
-                <div className="aspect-[4/5] w-full bg-[#F6EFE6] overflow-hidden">
-                  <img
-                    src={portraitSrc}
-                    alt={settings.brandName}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-                <figcaption className="px-5 py-4 border-t border-[#E7DDD2] bg-[#FCFAF7] flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#1C1917] truncate">
-                      {settings.brandName}
-                    </div>
-                    <div className="text-xs text-[#57534E] mt-0.5 truncate">
-                      توسعه‌دهنده ارشد موبایل و وب
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-[#0F766E] shrink-0">
-                    همکاری مستقیم
-                  </span>
-                </figcaption>
-              </motion.figure>
-            </div>
+            <HeroPortraitStage
+              imageUrl={portraitSrc}
+              objectPosition={portraitPosition}
+              scale={portraitScale}
+              alt={`${settings.brandName} — استودیو توسعه اپ و وب`}
+            />
           </motion.div>
-        </div>
-
-        {/* Clean 4-Item Solo Craft Bar (Crisp Fast Entrance) */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.44, delay: 0.16, ease: EASE_OUT }}
-          className="rounded-3xl bg-white border border-[#E7DDD2] px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x lg:divide-x-reverse divide-[#E7DDD2]"
-        >
-          {TRUST_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="flex items-center justify-start lg:justify-center gap-3 lg:px-4"
-              >
-                <span className="h-10 w-10 rounded-xl bg-[#FAF6F0] border border-[#E7DDD2] text-[#C24927] flex items-center justify-center shrink-0">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <div className="leading-tight min-w-0">
-                  <div className="text-sm font-bold text-[#1C1917] tabular-nums truncate">
-                    {item.title}
-                  </div>
-                  <div className="text-xs text-[#57534E] mt-1 truncate">
-                    {item.subtitle}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <div className="flex justify-center">
-          <a
-            href="#about"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#57534E] hover:text-[#C24927] transition-colors duration-200 min-h-[44px] px-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
-          >
-            <span
-              aria-hidden="true"
-              className="h-6 w-3.5 rounded-full border border-[#A8A095] flex justify-center pt-1"
-            >
-              <motion.span
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: [0, 6, 0], opacity: [1, 0.35, 1] }
-                }
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-1.5 w-1 rounded-full bg-[#C24927]"
-              />
-            </span>
-            <span>آشنایی بیشتر و خدمات</span>
-          </a>
         </div>
       </div>
     </section>

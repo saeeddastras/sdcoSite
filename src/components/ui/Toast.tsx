@@ -38,7 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div
-        className="fixed top-4 left-1/2 -translate-x-1/2 sm:top-auto sm:bottom-6 sm:left-6 sm:translate-x-0 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)]"
+        className="fixed top-4 left-1/2 -translate-x-1/2 sm:top-auto sm:bottom-20 sm:left-6 sm:translate-x-0 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)]"
         aria-live="polite"
       >
         {toasts.map((toast) => (
@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
-              className="min-h-[44px] min-w-[44px] -my-2 -ml-2 inline-flex items-center justify-center rounded-xl text-[#57534E] hover:text-[#1C1917] hover:bg-black/5 cursor-pointer shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+              className="min-h-[44px] min-w-[44px] -my-2 -ml-2 inline-flex items-center justify-center rounded-xl text-[#4B5563] hover:text-[#111827] hover:bg-black/5 cursor-pointer shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
               aria-label="بستن اعلان"
             >
               <X className="h-4 w-4" />

@@ -32,7 +32,7 @@ const STEPS = [
 export function TestimonialsStrip({ testimonials }: TestimonialsStripProps) {
   return (
     <section className="py-20 sm:py-24 border-b border-white/10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-16">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-16">
         {/* Compact 3-Step Client Process (Commercial, Not Resume!) */}
         <div>
           <div className="text-center max-w-2xl mx-auto mb-10">

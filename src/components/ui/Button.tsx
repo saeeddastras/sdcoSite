@@ -11,11 +11,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#C24927] text-white hover:bg-[#A93C1E] active:bg-[#933217] border border-[#A93C1E]/25",
+    "bg-[#D13E24] text-white hover:bg-[#D13E24] active:bg-[#B8321B] border border-[#D13E24]/20",
   secondary:
-    "bg-white text-[#1C1917] hover:bg-[#F6EFE6] border border-[#E7DDD2] hover:border-[#D6CFC4]",
+    "bg-white text-[#111827] hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#D6CFC4]",
   ghost:
-    "bg-transparent text-[#57534E] hover:text-[#1C1917] hover:bg-[#F6EFE6] border border-transparent",
+    "bg-transparent text-[#4B5563] hover:text-[#111827] hover:bg-[#F6EFE6] border border-transparent",
   danger:
     "bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200",
 };
@@ -38,7 +38,7 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-bold transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-bold transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6F0] ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {loading && (

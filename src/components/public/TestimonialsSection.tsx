@@ -107,17 +107,17 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
       id="testimonials"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-clean"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-10">
         {/* Section Header */}
         <div className="flex items-center gap-3">
           <span className="h-11 w-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
             <MessageSquareQuote className="h-5 w-5" />
           </span>
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
               دیدگاه کارفرمایان
             </h2>
-            <p className="text-sm text-[#57534E] leading-[1.6] text-pretty">
+            <p className="text-sm text-[#4B5563] leading-[1.6] text-pretty">
               تجربه همکاری مستقیم صاحبان کسب‌وکار و مدیران محصول
             </p>
           </div>
@@ -126,13 +126,13 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
         {/* Testimonials List */}
         {testimonials.length === 0 ? (
           <div className="rounded-3xl bg-white border border-[#E7DDD2] p-8 text-center space-y-4">
-            <p className="text-sm font-semibold text-[#57534E]">
+            <p className="text-sm font-semibold text-[#4B5563]">
               هنوز دیدگاهی منتشر نشده است؛ اولین تجربه همکاری را ثبت کنید.
             </p>
             <button
               type="button"
               onClick={openModal}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-5 py-2.5 min-h-[44px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D13E24] hover:bg-[#B8321B] text-white font-bold text-sm px-5 py-2.5 min-h-[44px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
             >
               <PenLine className="h-4 w-4" />
               <span>ثبت اولین دیدگاه</span>
@@ -147,8 +147,8 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   className="rounded-3xl bg-white border border-[#E7DDD2] p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="flex items-start gap-3">
-                    <Quote className="h-4 w-4 text-[#C24927]/70 shrink-0 mt-1.5" />
-                    <blockquote className="text-sm text-[#292524] leading-[1.8] text-pretty">
+                    <Quote className="h-4 w-4 text-[#E54D32]/70 shrink-0 mt-1.5" />
+                    <blockquote className="text-sm text-[#1E293B] leading-[1.8] max-w-[56ch] text-pretty">
                       {item.quote}
                     </blockquote>
                   </div>
@@ -163,15 +163,15 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                         className="h-10 w-10 rounded-full object-cover border border-[#E7DDD2] shrink-0"
                       />
                     ) : (
-                      <div className="h-10 w-10 rounded-full bg-[#FAF2EB] border border-[#ECCFBC] flex items-center justify-center text-sm font-bold text-[#9A3412] shrink-0">
+                      <div className="h-10 w-10 rounded-full bg-[#FDF2EE] border border-[#ECCFBC] flex items-center justify-center text-sm font-bold text-[#B43820] shrink-0">
                         {item.authorName.slice(0, 1)}
                       </div>
                     )}
                     <div className="min-w-0 space-y-0.5">
-                      <div className="text-sm font-bold text-[#1C1917] truncate">
+                      <div className="text-sm font-bold text-[#111827] truncate">
                         {item.authorName}
                       </div>
-                      <div className="text-xs text-[#57534E] truncate">
+                      <div className="text-xs text-[#4B5563] truncate">
                         {item.authorRole}
                       </div>
                     </div>
@@ -184,7 +184,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               <button
                 type="button"
                 onClick={openModal}
-                className="inline-flex items-center gap-2 min-h-[44px] px-3 text-xs sm:text-sm font-bold text-[#57534E] hover:text-[#B84321] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                className="inline-flex items-center gap-2 min-h-[44px] px-3 text-xs sm:text-sm font-bold text-[#4B5563] hover:text-[#D13E24] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
               >
                 <PenLine className="h-4 w-4 shrink-0" />
                 <span>تجربه همکاری داشته‌اید؟ ثبت دیدگاه</span>
@@ -206,10 +206,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700">
               <CheckCircle2 className="h-7 w-7" />
             </span>
-            <h4 className="text-lg font-extrabold text-[#1C1917]">
+            <h4 className="text-lg font-extrabold text-[#111827]">
               دیدگاه شما با موفقیت ثبت شد
             </h4>
-            <p className="text-sm text-[#57534E] leading-7">
+            <p className="text-sm text-[#4B5563] leading-7">
               سپاس از وقت و اعتماد شما؛ نظر شما پس از بررسی در بخش دیدگاه کارفرمایان
               منتشر خواهد شد.
             </p>
@@ -240,7 +240,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             <div>
               <label
                 htmlFor="review-author-name"
-                className="block text-sm font-bold text-[#1C1917] mb-2"
+                className="block text-sm font-bold text-[#111827] mb-2"
               >
                 نام و نام خانوادگی *
               </label>
@@ -260,10 +260,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   }
                 }}
                 placeholder="مثلاً: علی رضایی"
-                className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                   errors.authorName
                     ? "border-rose-500"
-                    : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                    : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                 }`}
               />
               {errors.authorName && (
@@ -280,7 +280,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             <div>
               <label
                 htmlFor="review-author-role"
-                className="block text-sm font-bold text-[#1C1917] mb-2"
+                className="block text-sm font-bold text-[#111827] mb-2"
               >
                 نام کسب‌وکار یا سمت شما *
               </label>
@@ -300,10 +300,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   }
                 }}
                 placeholder="مثلاً: مدیر فروشگاه آنلاین یا صاحب کسب‌وکار"
-                className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                   errors.authorRole
                     ? "border-rose-500"
-                    : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                    : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                 }`}
               />
               {errors.authorRole && (
@@ -320,7 +320,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             <div>
               <label
                 htmlFor="review-quote"
-                className="block text-sm font-bold text-[#1C1917] mb-2"
+                className="block text-sm font-bold text-[#111827] mb-2"
               >
                 تجربه و دیدگاه شما *
               </label>
@@ -340,10 +340,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   }
                 }}
                 placeholder="تجربه خودتان از روند همکاری، کیفیت کار و پشتیبانی را بنویسید..."
-                className={`w-full rounded-xl bg-white border px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#78716C] resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                className={`w-full rounded-xl bg-white border px-4 py-3 text-sm text-[#111827] placeholder:text-[#6B7280] resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                   errors.quote
                     ? "border-rose-500"
-                    : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                    : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                 }`}
               />
               {errors.quote && (

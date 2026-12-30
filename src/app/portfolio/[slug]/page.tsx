@@ -76,13 +76,13 @@ export default async function ProjectDetailPage({
         phone: settings.phone,
       }}
     >
-      <div className="studio-shell min-h-screen bg-[#FAF8F5] text-[#1C1917]">
-        <Navbar brandName={settings.brandName} />
-        <main id="main-content" className="py-12 sm:py-20 bg-[#FAF8F5]">
+      <div className="studio-shell min-h-screen bg-[#FAF6F0] text-[#111827]">
+        <Navbar brandName={settings.brandName} brandSubtitle={settings.brandSubtitle} />
+        <main id="main-content" className="py-12 sm:py-20 bg-[#FAF6F0]">
           <article className="mx-auto max-w-4xl px-4 sm:px-6">
             <Link
               href="/#portfolio"
-              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#57534E] hover:text-[#1C1917] mb-8 transition-colors duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#4B5563] hover:text-[#111827] mb-8 transition-colors duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
             >
               <ArrowRight className="h-4 w-4" />
               <span>بازگشت به نمونه‌کارها</span>
@@ -90,10 +90,10 @@ export default async function ProjectDetailPage({
 
             <header className="mb-10 space-y-6">
               <Badge variant="indigo">مطالعه موردی پروژه</Badge>
-              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#1C1917] leading-[1.3] text-balance">
+              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#111827] leading-[1.3] text-balance">
                 {project.title}
               </h1>
-              <p className="text-base sm:text-lg text-[#57534E] leading-8 max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B5563] leading-8 max-w-2xl">
                 {project.summary}
               </p>
 
@@ -101,7 +101,7 @@ export default async function ProjectDetailPage({
                 {stack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-[#E7E1D8] text-[#1C1917]"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-[#E7DDD2] text-[#111827]"
                   >
                     {tech}
                   </span>
@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({
                       href={project.storeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C24927] hover:bg-[#A93C1E] text-white text-sm font-bold px-5 py-3 min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D13E24] hover:bg-[#D13E24] text-white text-sm font-bold px-5 py-3 min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <Store className="h-4 w-4" />
                       <span>مشاهده در مارکت / گیت‌هاب</span>
@@ -126,7 +126,7 @@ export default async function ProjectDetailPage({
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#F3EFE8] border border-[#E7E1D8] text-[#1C1917] text-sm font-bold px-5 py-3 min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#F3EFE8] border border-[#E7DDD2] text-[#111827] text-sm font-bold px-5 py-3 min-h-[44px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <ExternalLink className="h-4 w-4" />
                       <span>مشاهده دمو</span>
@@ -136,7 +136,7 @@ export default async function ProjectDetailPage({
               )}
             </header>
 
-            <div className="rounded-3xl overflow-hidden border border-[#E7E1D8] bg-white p-2 mb-10 warm-shadow">
+            <div className="rounded-3xl overflow-hidden border border-[#E7DDD2] bg-white p-2 mb-10 warm-shadow">
               <img
                 src={project.coverImage || fallbackCover}
                 alt={project.title}
@@ -145,8 +145,8 @@ export default async function ProjectDetailPage({
             </div>
 
             <div className="grid grid-cols-1 gap-6">
-              <section className="rounded-3xl bg-white border border-[#E7E1D8] p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-2.5 text-[#D95D39] font-extrabold text-lg">
+              <section className="rounded-3xl bg-white border border-[#E7DDD2] p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-2.5 text-[#D13E24] font-extrabold text-lg">
                   <AlertTriangle className="h-5 w-5 shrink-0" />
                   <h2>نیاز و چالش پروژه</h2>
                 </div>
@@ -155,7 +155,7 @@ export default async function ProjectDetailPage({
                 </p>
               </section>
 
-              <section className="rounded-3xl bg-white border border-[#E7E1D8] p-6 sm:p-8 space-y-4">
+              <section className="rounded-3xl bg-white border border-[#E7DDD2] p-6 sm:p-8 space-y-4">
                 <div className="flex items-center gap-2.5 text-[#0F766E] font-extrabold text-lg">
                   <Wrench className="h-5 w-5 shrink-0" />
                   <h2>راه‌حل و نحوه پیاده‌سازی</h2>
@@ -178,7 +178,7 @@ export default async function ProjectDetailPage({
 
             <ScreenshotGallery images={gallery} projectTitle={project.title} />
 
-            <aside className="mt-16 rounded-3xl bg-[#231F1E] text-[#FAF8F5] p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <aside className="mt-16 rounded-3xl bg-[#111827] text-[#FAF6F0] p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-2 max-w-xl">
                 <h2 className="text-xl font-extrabold text-white">
                   پروژه مشابهی برای کسب‌وکارتان می‌خواهید؟
@@ -189,7 +189,7 @@ export default async function ProjectDetailPage({
               </div>
               <Link
                 href="/#contact"
-                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#D13E24] hover:bg-[#D13E24] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
               >
                 <span>ثبت سفارش پروژه</span>
                 <ArrowLeft className="h-4 w-4" />

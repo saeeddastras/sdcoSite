@@ -32,14 +32,14 @@ export function ScreenshotGallery({ images, projectTitle }: ScreenshotGalleryPro
 
   return (
     <section className="mt-12">
-      <h2 className="text-xl font-extrabold text-[#1C1917] mb-6">گالری تصاویر پروژه</h2>
+      <h2 className="text-xl font-extrabold text-[#111827] mb-6">گالری تصاویر پروژه</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {images.map((src, idx) => (
           <button
             key={`${src}-${idx}`}
             type="button"
             onClick={() => setActiveIndex(idx)}
-            className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-[#E7E1D8] hover:border-[#D95D39]/50 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+            className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-[#E7DDD2] hover:border-[#E54D32]/50 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
           >
             <img
               src={src}
@@ -65,7 +65,7 @@ export function ScreenshotGallery({ images, projectTitle }: ScreenshotGalleryPro
           <button
             type="button"
             onClick={() => setActiveIndex(null)}
-            className="absolute top-4 left-4 min-h-[44px] min-w-[44px] rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+            className="absolute top-4 left-4 min-h-[44px] min-w-[44px] rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32]"
             aria-label="بستن"
           >
             <X className="h-5 w-5" />
@@ -79,7 +79,7 @@ export function ScreenshotGallery({ images, projectTitle }: ScreenshotGalleryPro
                   e.stopPropagation();
                   setActiveIndex((activeIndex - 1 + images.length) % images.length);
                 }}
-                className="absolute right-4 sm:right-8 min-h-[44px] min-w-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                className="absolute right-4 sm:right-8 min-h-[44px] min-w-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32]"
                 aria-label="تصویر قبلی"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -90,7 +90,7 @@ export function ScreenshotGallery({ images, projectTitle }: ScreenshotGalleryPro
                   e.stopPropagation();
                   setActiveIndex((activeIndex + 1) % images.length);
                 }}
-                className="absolute left-4 sm:left-8 min-h-[44px] min-w-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                className="absolute left-4 sm:left-8 min-h-[44px] min-w-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E54D32]"
                 aria-label="تصویر بعدی"
               >
                 <ChevronLeft className="h-5 w-5" />

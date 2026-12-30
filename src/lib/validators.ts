@@ -118,10 +118,38 @@ export const inquiryUpdateSchema = z.object({
   isRead: z.boolean().optional(),
 });
 
+export const heroPortraitSchema = z.object({
+  imageUrl: optionalUrlOrPath,
+  objectPosition: z
+    .string()
+    .trim()
+    .min(2)
+    .max(40)
+    .regex(/^[a-zA-Z0-9%\s.-]+$/, "مقدار موقعیت تصویر نامعتبر است")
+    .default("center top"),
+  scale: z.coerce.number().min(0.8).max(2.0).default(1.0),
+});
+
 export const siteSettingsSchema = z.object({
   brandName: z.string().trim().min(2, "نام برند الزامی است").max(120),
+  brandSubtitle: z
+    .string()
+    .trim()
+    .min(2, "زیرعنوان برند الزامی است")
+    .max(120)
+    .optional()
+    .default("توسعه‌دهنده ارشد موبایل و وب"),
+  heroBadge: z
+    .string()
+    .trim()
+    .min(2, "برچسب بالای تیتر الزامی است")
+    .max(120)
+    .optional()
+    .default("مهندسی و توسعه اختصاصی نرم‌افزار"),
   heroImageUrl: optionalUrlOrPath,
-  headline: z.string().trim().min(10, "تیتر اصلی الزامی است"),
+  heroPortraitPosition: z.string().trim().max(40).optional().default("center top"),
+  heroPortraitScale: z.coerce.number().min(0.8).max(2.0).optional().default(1.0),
+  headline: z.string().trim().min(5, "تیتر اصلی الزامی است"),
   shortBio: z.string().trim().min(10, "معرفی کوتاه الزامی است"),
   longBio: z.string().trim().min(20, "داستان کامل‌تر الزامی است"),
   leadMagnetTitle: z.string().trim().min(5, "عنوان فایل/چک‌لیست رایگان الزامی است").max(220),

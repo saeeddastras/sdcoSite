@@ -93,20 +93,20 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <div className="studio-shell min-h-screen bg-[#FAF8F5] text-[#1C1917]">
-        <Navbar brandName={settings.brandName} />
-        <main id="main-content" className="py-12 sm:py-20 bg-[#FAF8F5]">
+      <div className="studio-shell min-h-screen bg-[#FAF6F0] text-[#111827]">
+        <Navbar brandName={settings.brandName} brandSubtitle={settings.brandSubtitle} />
+        <main id="main-content" className="py-12 sm:py-20 bg-[#FAF6F0]">
           <article className="mx-auto max-w-3xl px-4 sm:px-6">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#57534E] hover:text-[#1C1917] mb-8 transition-colors duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+              className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#4B5563] hover:text-[#111827] mb-8 transition-colors duration-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
             >
               <ArrowRight className="h-4 w-4" />
               <span>بازگشت به لیست مقالات</span>
             </Link>
 
             <header className="mb-10 space-y-4">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E] tabular-nums">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563] tabular-nums">
                 {post.isPopular && <Badge variant="amber">مقاله محبوب</Badge>}
                 <time dateTime={(post.publishedAt || post.createdAt).toString()}>
                   {formatPersianDate(post.publishedAt || post.createdAt)}
@@ -117,16 +117,16 @@ export default async function BlogPostPage({
                 </span>
               </div>
 
-              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#1C1917] leading-[1.3] text-balance">
+              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#111827] leading-[1.3] text-balance">
                 {post.title}
               </h1>
-              <p className="text-base sm:text-lg text-[#57534E] leading-8 max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B5563] leading-8 max-w-2xl">
                 {post.excerpt}
               </p>
             </header>
 
             {post.coverImage && (
-              <div className="rounded-3xl overflow-hidden border border-[#E7E1D8] bg-white p-2 mb-10">
+              <div className="rounded-3xl overflow-hidden border border-[#E7DDD2] bg-white p-2 mb-10">
                 <img
                   src={post.coverImage}
                   alt={post.title}
@@ -135,11 +135,11 @@ export default async function BlogPostPage({
               </div>
             )}
 
-            <div className="rounded-3xl bg-white border border-[#E7E1D8] p-6 sm:p-10 shadow-sm">
+            <div className="rounded-3xl bg-white border border-[#E7DDD2] p-6 sm:p-10 shadow-sm">
               <MarkdownRenderer content={post.content} />
             </div>
 
-            <aside className="mt-12 rounded-3xl bg-[#231F1E] text-[#FAF8F5] p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <aside className="mt-12 rounded-3xl bg-[#111827] text-[#FAF6F0] p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-2 max-w-xl">
                 <span className="text-xs font-bold text-[#F59E0B]">
                   نیاز به اجرای پروژه مشابه دارید؟
@@ -153,7 +153,7 @@ export default async function BlogPostPage({
               </div>
               <Link
                 href="/#contact"
-                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#D13E24] hover:bg-[#D13E24] text-white font-bold text-sm px-6 py-3 min-h-[48px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
               >
                 <span>ثبت سفارش پروژه</span>
                 <ArrowLeft className="h-4 w-4" />

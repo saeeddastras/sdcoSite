@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import { ToastProvider } from "@/components/ui/Toast";
 import { MotionProvider } from "@/components/public/MotionProvider";
 import "./globals.css";
 
-const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
   variable: "--font-studio",
 });
@@ -26,11 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className={ibmPlexArabic.variable} suppressHydrationWarning>
-      <body className="antialiased bg-[#FAF6F0] text-[#1C1917] min-h-screen" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" className={vazirmatn.variable} suppressHydrationWarning>
+      <body className="antialiased bg-[#FAF6F0] text-[#111827] min-h-screen" suppressHydrationWarning>
         <a
           href="#main-content"
-          className="fixed top-3 right-3 z-[120] rounded-xl bg-[#1C1917] px-4 py-2.5 min-h-[44px] inline-flex items-center text-sm font-bold text-white shadow-lg opacity-0 -translate-y-4 pointer-events-none focus:opacity-100 focus:translate-y-0 focus:pointer-events-auto focus:outline-none focus:ring-2 focus:ring-[#B84321] transition-all duration-150"
+          className="fixed top-3 right-3 z-[120] rounded-xl bg-[#111827] px-4 py-2.5 min-h-[44px] inline-flex items-center text-sm font-bold text-white shadow-lg opacity-0 -translate-y-4 pointer-events-none focus:opacity-100 focus:translate-y-0 focus:pointer-events-auto focus:outline-none focus:ring-2 focus:ring-[#E54D32] transition-all duration-150"
         >
           پرش به محتوای اصلی
         </a>

@@ -61,17 +61,17 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
       id="blog"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-clean"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="h-11 w-11 rounded-2xl bg-[#C24927]/10 border border-[#C24927]/20 text-[#C24927] flex items-center justify-center shrink-0">
+            <span className="h-11 w-11 rounded-2xl bg-[#E54D32]/10 border border-[#E54D32]/20 text-[#E54D32] flex items-center justify-center shrink-0">
               <BookOpen className="h-5 w-5" />
             </span>
             <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
                 وبلاگ
               </h2>
-              <p className="text-sm text-[#57534E] leading-[1.6]">یادداشت‌های فنی و محصول</p>
+              <p className="text-sm text-[#4B5563] leading-[1.6]">یادداشت‌های فنی و محصول</p>
             </div>
           </div>
 
@@ -98,10 +98,10 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
                       tabIndex={selected ? 0 : -1}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
                       onClick={() => setTab(item.key)}
-                      className={`inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] text-xs font-bold rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] ${
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] text-xs font-bold rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] ${
                         selected
-                          ? "bg-[#1C1917] text-white"
-                          : "text-[#57534E] hover:text-[#1C1917]"
+                          ? "bg-[#111827] text-white"
+                          : "text-[#4B5563] hover:text-[#111827]"
                       }`}
                     >
                       {item.icon && <Flame className="h-3.5 w-3.5" />}
@@ -114,7 +114,7 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
 
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#B84321] hover:text-[#1C1917] transition-colors duration-200 min-h-[44px] rounded-lg px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#D13E24] hover:text-[#111827] transition-colors duration-200 min-h-[44px] rounded-lg px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
             >
               <span>همه مقالات</span>
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -129,15 +129,15 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
         >
           {activePosts.length === 0 ? (
             <div className="rounded-3xl bg-white border border-[#E7DDD2] p-8 text-center space-y-4">
-              <p className="text-sm font-semibold text-[#57534E]">
+              <p className="text-sm font-semibold text-[#4B5563]">
                 هنوز مقاله‌ای منتشر نشده است.
               </p>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#B84321]/50 px-5 py-2.5 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#D13E24]/50 px-5 py-2.5 min-h-[44px] text-xs font-bold text-[#111827] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
               >
                 <span>مشاهده آرشیو وبلاگ</span>
-                <ArrowLeft className="h-3.5 w-3.5 text-[#C24927]" />
+                <ArrowLeft className="h-3.5 w-3.5 text-[#E54D32]" />
               </Link>
             </div>
           ) : (
@@ -145,12 +145,12 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
               {activePosts.map((post) => (
                 <article
                   key={post.id}
-                  className="group flex flex-col rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden hover:border-[#B84321]/45 transition-colors duration-200"
+                  className="group flex flex-col rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden hover:border-[#D13E24]/45 transition-colors duration-200"
                 >
                   {post.coverImage && (
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="block aspect-[16/9] overflow-hidden border-b border-[#E7DDD2] bg-[#F6EFE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B84321]"
+                      className="block aspect-[16/9] overflow-hidden border-b border-[#E7DDD2] bg-[#F6EFE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D13E24]"
                     >
                       <img
                         src={post.coverImage}
@@ -163,7 +163,7 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
                   )}
 
                   <div className="p-6 flex flex-col flex-1">
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#57534E] mb-3 tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#4B5563] mb-3 tabular-nums">
                       {post.isPopular && (
                         <Badge variant="amber" className="py-0.5 px-2 text-xs">
                           محبوب
@@ -178,22 +178,22 @@ export function BlogSection({ popularPosts, latestPosts }: BlogSectionProps) {
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-[#1C1917] mb-2 leading-[1.5] group-hover:text-[#B84321] transition-colors duration-200 line-clamp-2 min-h-[48px] text-balance">
+                    <h3 className="text-base font-bold text-[#111827] mb-2 leading-[1.5] group-hover:text-[#D13E24] transition-colors duration-200 line-clamp-2 min-h-[48px] text-balance">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                        className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                       >
                         {post.title}
                       </Link>
                     </h3>
 
-                    <p className="text-sm text-[#57534E] leading-[1.7] mb-4 line-clamp-2">
+                    <p className="text-sm text-[#4B5563] leading-[1.7] mb-4 line-clamp-2">
                       {post.excerpt}
                     </p>
 
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="mt-auto pt-3 border-t border-[#E7DDD2] inline-flex items-center gap-1.5 text-sm font-bold text-[#B84321] group-hover:text-[#1C1917] transition-colors duration-200 min-h-[44px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="mt-auto pt-3 border-t border-[#E7DDD2] inline-flex items-center gap-1.5 text-sm font-bold text-[#D13E24] group-hover:text-[#111827] transition-colors duration-200 min-h-[44px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <span>مطالعه مقاله</span>
                       <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1" />

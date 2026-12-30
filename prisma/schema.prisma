@@ -115,18 +115,22 @@ model FaqItem {
 }
 
 model SiteSettings {
-  id              Int     @id @default(1)
-  brandName       String  @default("سعید دسترس")
-  heroImageUrl    String?
-  headline        String  @db.Text
-  shortBio        String  @db.Text
-  longBio         String  @db.LongText
-  leadMagnetTitle String  @default("چک‌لیست رایگان ۷ نکته قبل از سفارش ساخت اپلیکیشن")
-  leadMagnetUrl   String?
-  telegramUrl     String?
-  whatsappUrl     String?
-  phone           String?
-  githubUrl       String?
-  linkedinUrl     String?
-  estimatorConfig Json?
+  id                   Int     @id @default(1)
+  brandName            String  @default("سعید دسترس")
+  brandSubtitle        String  @default("توسعه‌دهنده ارشد موبایل و وب")
+  heroBadge            String  @default("مهندسی و توسعه اختصاصی نرم‌افزار")
+  heroImageUrl         String?
+  heroPortraitPosition String  @default("center top")
+  heroPortraitScale    Float   @default(1.0)
+  headline             String  @db.Text
+  shortBio             String  @db.Text
+  longBio              String  @db.LongText
+  leadMagnetTitle      String  @default("چک‌لیست رایگان ۷ نکته قبل از سفارش ساخت اپلیکیشن")
+  leadMagnetUrl        String?
+  telegramUrl          String?
+  whatsappUrl          String?
+  phone                String?
+  githubUrl            String?
+  linkedinUrl          String?
+  estimatorConfig      Json?
 }

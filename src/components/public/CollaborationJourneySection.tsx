@@ -160,7 +160,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
       id="journey"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-mesh"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-10">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -168,10 +168,10 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
               <Route className="h-5 w-5" />
             </span>
             <div className="space-y-1">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
                 مسیر گام‌به‌گام همکاری
               </h2>
-              <p className="text-sm text-[#57534E] leading-[1.6] text-pretty">
+              <p className="text-sm text-[#4B5563] leading-[1.6] text-pretty">
                 از اولین گفتگو تا راه‌اندازی و پشتیبانی همیشگی با {brandName}
               </p>
             </div>
@@ -180,7 +180,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
           <button
             type="button"
             onClick={() => openOrderModal({ stageId: "grow-business" })}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C24927] hover:bg-[#A93C1E] text-white font-bold text-sm px-5 py-2.5 min-h-[44px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#D13E24] hover:bg-[#B8321B] text-white font-bold text-sm px-5 py-2.5 min-h-[44px] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
           >
             <span>شروع از گام اول</span>
             <ArrowLeft className="h-4 w-4" />
@@ -217,8 +217,8 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
             >
               <defs>
                 <linearGradient id={gradientId} x1="100%" y1="0%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="#C24927" />
-                  <stop offset="55%" stopColor="#E07A2F" />
+                  <stop offset="0%" stopColor="#E54D32" />
+                  <stop offset="55%" stopColor="#F59E0B" />
                   <stop offset="100%" stopColor="#0F766E" />
                 </linearGradient>
 
@@ -282,7 +282,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
               <path
                 d={DESKTOP_ROAD_PATH}
                 fill="none"
-                stroke="#DFD2C2"
+                stroke="#E7DDD2"
                 strokeWidth="24"
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
@@ -291,7 +291,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
               <path
                 d={DESKTOP_ROAD_PATH}
                 fill="none"
-                stroke="#292524"
+                stroke="#1E293B"
                 strokeWidth="16"
                 strokeLinecap="round"
                 vectorEffect="non-scaling-stroke"
@@ -331,7 +331,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                       path={DESKTOP_ROAD_PATH}
                     />
                   </circle>
-                  <circle r="4" fill="#FBBF24" stroke="#1C1917" strokeWidth="1.2">
+                  <circle r="4" fill="#FBBF24" stroke="#111827" strokeWidth="1.2">
                     <animateMotion
                       dur="8s"
                       repeatCount="indefinite"
@@ -371,29 +371,29 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                             ? { bottom: `${380 - phase.yPx + 30}px` }
                             : { top: `${phase.yPx + 30}px` }
                         }
-                        className={`block absolute left-1/2 -translate-x-1/2 w-full rounded-2xl px-3 py-2.5 text-center border transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#B84321] ${
+                        className={`block absolute left-1/2 -translate-x-1/2 w-full rounded-2xl px-3 py-2.5 text-center border transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#D13E24] ${
                           isCurrent
                             ? isSupport
                               ? "bg-white border-[#0F766E] -translate-y-0.5"
-                              : "bg-white border-[#C24927] -translate-y-0.5"
+                              : "bg-white border-[#E54D32] -translate-y-0.5"
                             : isReached
-                              ? "bg-white/95 border-[#DFD2C2] group-hover:border-[#C24927]/60"
-                              : "bg-white/85 border-[#E7DDD2] group-hover:bg-white group-hover:border-[#C24927]/50"
+                              ? "bg-white/95 border-[#E7DDD2] group-hover:border-[#E54D32]/60"
+                              : "bg-white/85 border-[#E7DDD2] group-hover:bg-white group-hover:border-[#E54D32]/50"
                         }`}
                       >
                         <span className="flex items-center justify-center gap-1.5">
                           <span
                             className={`text-[13px] font-extrabold tabular-nums shrink-0 ${
-                              isSupport && isReached ? "text-[#0F766E]" : "text-[#C24927]"
+                              isSupport && isReached ? "text-[#0F766E]" : "text-[#B43820]"
                             }`}
                           >
                             {phase.step}.
                           </span>
-                          <span className="text-[13px] font-bold text-[#1C1917] leading-[1.4] line-clamp-2">
+                          <span className="text-[13px] font-bold text-[#111827] leading-[1.4] line-clamp-2">
                             {phase.title}
                           </span>
                         </span>
-                        <span className="block mt-1 text-xs text-[#57534E] leading-[1.55]">
+                        <span className="block mt-1 text-xs text-[#4B5563] leading-[1.55]">
                           {phase.shortDesc}
                         </span>
                       </span>
@@ -413,7 +413,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                               ease: "easeInOut",
                             }}
                             className={`absolute inset-0 rounded-full ${
-                              isSupport ? "bg-[#0F766E]/45" : "bg-[#C24927]/45"
+                              isSupport ? "bg-[#0F766E]/45" : "bg-[#E54D32]/45"
                             }`}
                           />
                         )}
@@ -429,8 +429,8 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                             isReached
                               ? isSupport
                                 ? "bg-[#0F766E] border-white text-white"
-                                : "bg-[#C24927] border-white text-white"
-                              : "bg-white border-[#C24927] text-[#C24927]"
+                                : "bg-[#D13E24] border-white text-white"
+                              : "bg-white border-[#E54D32] text-[#E54D32]"
                           }`}
                         >
                           <Icon className="h-4 w-4" />
@@ -459,8 +459,8 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                   x2="0%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#C24927" />
-                  <stop offset="55%" stopColor="#E07A2F" />
+                  <stop offset="0%" stopColor="#E54D32" />
+                  <stop offset="55%" stopColor="#F59E0B" />
                   <stop offset="100%" stopColor="#0F766E" />
                 </linearGradient>
 
@@ -511,14 +511,14 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
               <path
                 d={MOBILE_ROAD_PATH}
                 fill="none"
-                stroke="#DFD2C2"
+                stroke="#E7DDD2"
                 strokeWidth="20"
                 strokeLinecap="round"
               />
               <path
                 d={MOBILE_ROAD_PATH}
                 fill="none"
-                stroke="#292524"
+                stroke="#1E293B"
                 strokeWidth="13"
                 strokeLinecap="round"
               />
@@ -555,7 +555,7 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                       type="button"
                       aria-pressed={isCurrent}
                       onClick={() => selectStep(idx)}
-                      className="w-full relative flex items-center pr-[88px] min-h-[88px] text-right cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="w-full relative flex items-center pr-[88px] min-h-[88px] text-right cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <span
                         aria-hidden="true"
@@ -563,8 +563,8 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                           isReached
                             ? isSupport
                               ? "bg-[#0F766E] border-white text-white"
-                              : "bg-[#C24927] border-white text-white"
-                            : "bg-white border-[#C24927] text-[#C24927]"
+                              : "bg-[#D13E24] border-white text-white"
+                            : "bg-white border-[#E54D32] text-[#E54D32]"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -575,8 +575,8 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                           isCurrent
                             ? isSupport
                               ? "bg-white border-[#0F766E]"
-                              : "bg-white border-[#C24927]"
-                            : "bg-white/95 border-[#E7DDD2] hover:border-[#C24927]/50"
+                              : "bg-white border-[#E54D32]"
+                            : "bg-white/95 border-[#E7DDD2] hover:border-[#E54D32]/50"
                         }`}
                       >
                         <span
@@ -584,20 +584,20 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
                             isCurrent
                               ? isSupport
                                 ? "text-[#0F766E]"
-                                : "text-[#B84321]"
-                              : "text-[#1C1917]"
+                                : "text-[#D13E24]"
+                              : "text-[#111827]"
                           }`}
                         >
                           <span
                             className={`font-extrabold tabular-nums ${
-                              isSupport && isReached ? "text-[#0F766E]" : "text-[#C24927]"
+                              isSupport && isReached ? "text-[#0F766E]" : "text-[#B43820]"
                             }`}
                           >
                             {phase.step}.
                           </span>
                           <span className="line-clamp-2">{phase.title}</span>
                         </span>
-                        <span className="block mt-1 text-xs sm:text-sm text-[#57534E] leading-[1.65]">
+                        <span className="block mt-1 text-xs sm:text-sm text-[#4B5563] leading-[1.65]">
                           {phase.shortDesc}
                         </span>
                       </span>
@@ -609,32 +609,16 @@ export function CollaborationJourneySection({ brandName }: { brandName: string }
           </div>
 
           {/* Active Milestone Concrete Deliverable Strip */}
-          <div className="relative z-10 pt-5 border-t border-[#E7DDD2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3 min-w-0">
-              <CheckCircle2 className="h-5 w-5 text-[#0F766E] shrink-0 mt-0.5" />
-              <div className="space-y-1 min-w-0">
-                <div className="text-sm font-bold text-[#1C1917]">
-                  گام {selectedPhase.step}: {selectedPhase.title}
-                </div>
-                <p className="text-xs sm:text-sm text-[#57534E] leading-[1.7] text-pretty">
-                  خروجی این مرحله: {selectedPhase.deliverable}
-                </p>
+          <div className="relative z-10 pt-5 border-t border-[#E7DDD2] flex items-start gap-3">
+            <CheckCircle2 className="h-5 w-5 text-[#0F766E] shrink-0 mt-0.5" />
+            <div className="space-y-1 min-w-0">
+              <div className="text-sm font-bold text-[#111827]">
+                گام {selectedPhase.step}: {selectedPhase.title}
               </div>
+              <p className="text-xs sm:text-sm text-[#4B5563] leading-[1.7] text-pretty">
+                خروجی این مرحله: {selectedPhase.deliverable}
+              </p>
             </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                openOrderModal({
-                  stageId: "grow-business",
-                  note: `علاقه‌مند به شروع همکاری از «گام ${selectedPhase.step}: ${selectedPhase.title}» هستم.`,
-                })
-              }
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#B84321]/50 px-4 py-2.5 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
-            >
-              <span>شروع از همین مرحله</span>
-              <ArrowLeft className="h-3.5 w-3.5 text-[#C24927]" />
-            </button>
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ export function TimelineTestimonials({
 }: TimelineTestimonialsProps) {
   return (
     <section id="experience" className="py-20 sm:py-28 border-b border-white/10 bg-[#0B0B0E]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Reverse-Chronological Career Timeline */}
           <div className="lg:col-span-7">

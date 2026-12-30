@@ -270,10 +270,10 @@ export function QuickOrderProvider({
             <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-700">
               <CheckCircle2 className="h-7 w-7" />
             </span>
-            <h4 className="text-lg font-extrabold text-[#1C1917]">
+            <h4 className="text-lg font-extrabold text-[#111827]">
               درخواست شما با موفقیت ثبت شد
             </h4>
-            <p className="text-base text-[#57534E] leading-7">
+            <p className="text-base text-[#4B5563] leading-7">
               تا چند ساعت آینده برای هماهنگی مشاوره رایگان پیام می‌دهم یا تماس می‌گیرم.
             </p>
             <Button onClick={() => setOpen(false)}>بستن پنجره</Button>
@@ -282,7 +282,7 @@ export function QuickOrderProvider({
           <div className="space-y-6">
             {(validTelegram || validWhatsapp || validPhone) && (
               <div className="pb-5 border-b border-[#E7DDD2] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs font-semibold text-[#57534E]">
+                <span className="text-xs font-semibold text-[#4B5563]">
                   ترجیح می‌دهید مستقیم پیام بدهید؟
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -291,9 +291,9 @@ export function QuickOrderProvider({
                       href={validTelegram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#B84321]/50 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#D13E24]/50 px-3 py-2 min-h-[44px] text-xs font-bold text-[#111827] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
-                      <Send className="h-3.5 w-3.5 text-[#B84321]" />
+                      <Send className="h-3.5 w-3.5 text-[#D13E24]" />
                       <span>تلگرام</span>
                     </a>
                   )}
@@ -302,7 +302,7 @@ export function QuickOrderProvider({
                       href={validWhatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-emerald-500/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-emerald-500/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#111827] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-emerald-700" />
                       <span>واتساپ</span>
@@ -311,7 +311,7 @@ export function QuickOrderProvider({
                   {validPhone && (
                     <a
                       href={`tel:${validPhone}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#0F766E]/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#1C1917] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#E7DDD2] hover:border-[#0F766E]/60 px-3 py-2 min-h-[44px] text-xs font-bold text-[#111827] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#0F766E]" />
                       <span>تماس</span>
@@ -334,7 +334,7 @@ export function QuickOrderProvider({
               <div>
                 <label
                   htmlFor="qo-scenario"
-                  className="block text-sm font-bold text-[#1C1917] mb-2"
+                  className="block text-sm font-bold text-[#111827] mb-2"
                 >
                   الان در چه موقعیتی هستید؟
                 </label>
@@ -344,13 +344,13 @@ export function QuickOrderProvider({
                   onChange={(e) =>
                     setForm({ ...form, stageId: e.target.value as OrderStageId })
                   }
-                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#D13E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 px-4 py-3 min-h-[44px] text-sm text-[#111827] transition-colors duration-200"
                 >
                   {ORDER_STAGES.map((opt) => (
                     <option
                       key={opt.id}
                       value={opt.id}
-                      className="bg-white text-[#1C1917]"
+                      className="bg-white text-[#111827]"
                     >
                       {opt.title}
                     </option>
@@ -361,7 +361,7 @@ export function QuickOrderProvider({
               <div>
                 <label
                   htmlFor="qo-platform"
-                  className="block text-sm font-bold text-[#1C1917] mb-2"
+                  className="block text-sm font-bold text-[#111827] mb-2"
                 >
                   چه محصولی مدنظرتان است؟
                 </label>
@@ -369,13 +369,13 @@ export function QuickOrderProvider({
                   id="qo-platform"
                   value={form.product}
                   onChange={(e) => setForm({ ...form, product: e.target.value })}
-                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 min-h-[44px] text-sm text-[#1C1917] transition-colors duration-200"
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#D13E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 px-4 py-3 min-h-[44px] text-sm text-[#111827] transition-colors duration-200"
                 >
                   {ORDER_PRODUCTS.map((opt) => (
                     <option
                       key={opt}
                       value={opt}
-                      className="bg-white text-[#1C1917]"
+                      className="bg-white text-[#111827]"
                     >
                       {opt}
                     </option>
@@ -387,7 +387,7 @@ export function QuickOrderProvider({
                 <div>
                   <label
                     htmlFor="qo-name"
-                    className="block text-sm font-bold text-[#1C1917] mb-2"
+                    className="block text-sm font-bold text-[#111827] mb-2"
                   >
                     نام شما *
                   </label>
@@ -406,10 +406,10 @@ export function QuickOrderProvider({
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
                     placeholder="نام و نام خانوادگی"
-                    className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                    className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                       errors.name
                         ? "border-rose-500 focus-visible:border-rose-500"
-                        : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                        : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                     }`}
                   />
                   {errors.name && (
@@ -421,7 +421,7 @@ export function QuickOrderProvider({
                 <div>
                   <label
                     htmlFor="qo-contact"
-                    className="block text-sm font-bold text-[#1C1917] mb-2"
+                    className="block text-sm font-bold text-[#111827] mb-2"
                   >
                     شماره تماس یا تلگرام *
                   </label>
@@ -443,10 +443,10 @@ export function QuickOrderProvider({
                       }
                     }}
                     placeholder="0912... / @id"
-                    className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] text-left tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                    className={`w-full rounded-xl bg-white border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] text-left tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                       errors.contactInfo
                         ? "border-rose-500 focus-visible:border-rose-500"
-                        : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                        : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                     }`}
                   />
                   {errors.contactInfo && (
@@ -460,7 +460,7 @@ export function QuickOrderProvider({
               <div>
                 <label
                   htmlFor="qo-message"
-                  className="block text-sm font-bold text-[#1C1917] mb-2"
+                  className="block text-sm font-bold text-[#111827] mb-2"
                 >
                   توضیح کوتاه درباره پروژه (اختیاری)
                 </label>
@@ -476,7 +476,7 @@ export function QuickOrderProvider({
                     if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                   }}
                   placeholder="مثلاً: یک اپلیکیشن سفارش آنلاین می‌خواهم..."
-                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#78716C] resize-none transition-colors duration-200"
+                  className="w-full rounded-xl bg-white border border-[#E7DDD2] focus-visible:border-[#D13E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 px-4 py-3 text-sm text-[#111827] placeholder:text-[#6B7280] resize-none transition-colors duration-200"
                 />
                 {errors.message && (
                   <p id="qo-message-error" role="alert" className="mt-1.5 text-xs font-medium text-rose-700">

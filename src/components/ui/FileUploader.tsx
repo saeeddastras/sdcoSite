@@ -75,7 +75,7 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
 
   return (
     <div className="space-y-2.5">
-      <label className="block text-xs font-bold text-[#1C1917]">{props.label}</label>
+      <label className="block text-xs font-bold text-[#111827]">{props.label}</label>
 
       <div
         onDragOver={(e) => {
@@ -91,8 +91,8 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
         onClick={() => inputRef.current?.click()}
         className={`flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed p-5 text-center transition-colors cursor-pointer ${
           isDragging
-            ? "border-[#D95D39] bg-[#D95D39]/5"
-            : "border-[#D6CFC4] bg-[#FAF8F5] hover:border-[#D95D39]/60 hover:bg-white"
+            ? "border-[#E54D32] bg-[#E54D32]/5"
+            : "border-[#D6CFC4] bg-[#FAF6F0] hover:border-[#E54D32]/60 hover:bg-white"
         }`}
       >
         <input
@@ -104,20 +104,20 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
           className="hidden"
         />
         {uploading ? (
-          <Loader2 className="h-6 w-6 animate-spin text-[#D95D39]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#E54D32]" />
         ) : (
-          <Upload className="h-6 w-6 text-[#78716C]" />
+          <Upload className="h-6 w-6 text-[#6B7280]" />
         )}
-        <p className="text-xs font-semibold text-[#1C1917]">
+        <p className="text-xs font-semibold text-[#111827]">
           {uploading
             ? "در حال آپلود..."
             : "فایل را اینجا بکشید یا برای انتخاب کلیک کنید"}
         </p>
-        {props.hint && <p className="text-[11px] text-[#78716C]">{props.hint}</p>}
+        {props.hint && <p className="text-[11px] text-[#6B7280]">{props.hint}</p>}
       </div>
 
       {!props.multiple && props.value && (
-        <div className="flex items-center justify-between gap-3 rounded-xl bg-white border border-[#E7E1D8] p-2.5">
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-white border border-[#E7DDD2] p-2.5">
           <div className="flex items-center gap-3 min-w-0">
             {isPdf(props.value) ? (
               <div className="h-11 w-11 rounded-lg bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
@@ -127,10 +127,10 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
               <img
                 src={props.value}
                 alt="پیش‌نمایش"
-                className="h-11 w-16 rounded-lg object-cover border border-[#E7E1D8] shrink-0"
+                className="h-11 w-16 rounded-lg object-cover border border-[#E7DDD2] shrink-0"
               />
             )}
-            <span dir="ltr" className="text-xs text-[#57534E] truncate">
+            <span dir="ltr" className="text-xs text-[#4B5563] truncate">
               {props.value}
             </span>
           </div>
@@ -138,7 +138,7 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
             <button
               type="button"
               onClick={() => props.onChange?.("")}
-              className="p-1.5 rounded-lg text-[#78716C] hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+              className="p-1.5 rounded-lg text-[#6B7280] hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
               title="حذف فایل"
             >
               <Trash2 className="h-4 w-4" />
@@ -152,11 +152,11 @@ export function FileUploader(props: FileUploaderProps | MultiFileUploaderProps) 
           {props.values.map((url, idx) => (
             <div
               key={`${url}-${idx}`}
-              className="group relative rounded-xl overflow-hidden border border-[#E7E1D8] bg-white aspect-[4/3]"
+              className="group relative rounded-xl overflow-hidden border border-[#E7DDD2] bg-white aspect-[4/3]"
             >
               {isPdf(url) ? (
                 <div className="h-full w-full flex items-center justify-center">
-                  <ImageIcon className="h-6 w-6 text-[#78716C]" />
+                  <ImageIcon className="h-6 w-6 text-[#6B7280]" />
                 </div>
               ) : (
                 <img src={url} alt={`تصویر ${idx + 1}`} className="h-full w-full object-cover" />

@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
-  Sparkles,
   Clock,
   ShieldCheck,
   Layers,
@@ -298,17 +297,13 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
   return (
     <section id="contact" className="scroll-mt-24 py-16 sm:py-20 border-t border-[#E7DDD2] studio-bg-mesh">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5 space-y-10">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FAF2EB] border border-[#ECCFBC] px-3.5 py-1.5 text-xs font-bold text-[#9A3412]">
-            <Sparkles className="h-3.5 w-3.5 text-[#C24927]" />
-            <span>شروع همکاری شفاف و بدون تعهد</span>
-          </div>
-          <h2 className="text-xl sm:text-2xl lg:text-[30px] font-bold text-[#1C1917] leading-[1.35] text-balance">
+          <h2 className="text-xl sm:text-2xl lg:text-[30px] font-bold text-[#111827] leading-[1.35] text-balance">
             بیایید درباره پروژه و کسب‌وکار شما حرف بزنیم
           </h2>
-          <p className="text-sm sm:text-base text-[#57534E] leading-[1.8] text-pretty">
+          <p className="text-sm sm:text-base text-[#4B5563] leading-[1.8] text-pretty">
             به جای فرم‌های کلیشه‌ای، در ۳ انتخاب ساده مشخص کنید کجای مسیر هستید؛
             بلافاصله پیشنهاد مناسب کارتان را می‌بینید و برآورد شفاف دریافت می‌کنید.
           </p>
@@ -316,7 +311,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Right Side (RTL Start): Live Dynamic Project Brief & Direct Channels */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#1C1917] text-[#FAF6F0] border border-[#292524] p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
+          <div className="lg:col-span-5 rounded-3xl bg-[#111827] text-[#FAF6F0] border border-[#1E293B] p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-bold text-[#FBBF24]">
@@ -375,9 +370,9 @@ export function ContactSection({ settings }: ContactSectionProps) {
                   <Clock className="h-3.5 w-3.5" />
                   <span>بعد از ثبت درخواست چه می‌شود؟</span>
                 </div>
-                <ol className="space-y-1.5 text-xs text-[#E7DDD2] leading-6">
+                <ol className="space-y-1.5 text-xs text-[#E7DDD2] leading-6 text-pretty">
                   <li>۱. حداکثر تا ۴ ساعت کاری مستقیماً با شما ارتباط می‌گیرم.</li>
-                  <li>۲. گفتگوی رایگان برای شناخت دقیق نیاز کسب‌وکارتان انجام می‌شود.</li>
+                  <li>۲. گفتگوی رایگان برای شناخت دقیق نیاز کسب‌وکارتان انجام{"\u00A0"}می‌شود.</li>
                   <li>۳. پیش از هر پرداختی، مراحل و برآورد شفاف را دریافت می‌کنید.</li>
                 </ol>
               </div>
@@ -393,7 +388,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                         href={validTelegram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#C24927] border border-white/15 hover:border-[#C24927] px-3 py-2 min-h-[44px] text-xs font-bold text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-[#D13E24] border border-white/15 hover:border-[#D13E24] px-3 py-2 min-h-[44px] text-xs font-bold text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
                       >
                         <Send className="h-3.5 w-3.5" />
                         <span>تلگرام</span>
@@ -477,26 +472,26 @@ export function ContactSection({ settings }: ContactSectionProps) {
                   <CheckCircle2 className="h-8 w-8" />
                 </span>
                 <div className="space-y-2">
-                  <h3 className="text-xl font-bold text-[#1C1917]">
+                  <h3 className="text-xl font-bold text-[#111827]">
                     پرونده پروژه شما با موفقیت ثبت شد
                   </h3>
-                  <p className="text-sm text-[#57534E] max-w-md mx-auto leading-7">
+                  <p className="text-sm text-[#4B5563] max-w-md mx-auto leading-7">
                     حداکثر تا ۴ ساعت کاری از طریق «{preferredChannel}» با شما تماس
                     می‌گیرم تا درباره جزئیات، زمان‌بندی و برآورد شفاف صحبت کنیم.
                   </p>
                 </div>
 
-                <div className="max-w-md mx-auto rounded-2xl bg-[#FAF6F0] border border-[#E7DDD2] p-4 text-right text-xs text-[#292524] space-y-1.5">
+                <div className="max-w-md mx-auto rounded-2xl bg-[#FAF6F0] border border-[#E7DDD2] p-4 text-right text-xs text-[#1E293B] space-y-1.5">
                   <div>
-                    <strong className="text-[#1C1917]">موقعیت انتخاب‌شده:</strong>{" "}
+                    <strong className="text-[#111827]">موقعیت انتخاب‌شده:</strong>{" "}
                     {currentStage.title}
                   </div>
                   <div>
-                    <strong className="text-[#1C1917]">نیازها:</strong>{" "}
+                    <strong className="text-[#111827]">نیازها:</strong>{" "}
                     {selectedProducts.join("، ")}
                   </div>
                   <div>
-                    <strong className="text-[#1C1917]">زمان‌بندی:</strong>{" "}
+                    <strong className="text-[#111827]">زمان‌بندی:</strong>{" "}
                     {selectedTimeline}
                   </div>
                 </div>
@@ -525,21 +520,21 @@ export function ContactSection({ settings }: ContactSectionProps) {
                         type="button"
                         onClick={() => setStep(item.num)}
                         aria-current={isActive ? "step" : undefined}
-                        className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl py-2.5 px-2 sm:px-3 min-h-[46px] border text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] tabular-nums ${
+                        className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl py-2.5 px-2 sm:px-3 min-h-[46px] border text-xs sm:text-sm font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] tabular-nums ${
                           isActive
-                            ? "bg-[#C24927] border-[#C24927] text-white"
+                            ? "bg-[#D13E24] border-[#D13E24] text-white"
                             : isDone
                               ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                              : "bg-[#FAF6F0] border-[#E7DDD2] text-[#57534E] hover:text-[#1C1917]"
+                              : "bg-[#FAF6F0] border-[#E7DDD2] text-[#4B5563] hover:text-[#111827]"
                         }`}
                       >
                         <span
                           className={`h-6 w-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
                             isActive
-                              ? "bg-[#1C1917] text-white"
+                              ? "bg-[#111827] text-white"
                               : isDone
                                 ? "bg-emerald-700 text-white"
-                                : "bg-[#E7DDD2] text-[#1C1917]"
+                                : "bg-[#E7DDD2] text-[#111827]"
                           }`}
                         >
                           {isDone ? (
@@ -563,10 +558,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                 {step === 1 && (
                   <div className="space-y-4 flex-1 flex flex-col">
                     <div className="space-y-1">
-                      <h3 className="text-base sm:text-lg font-bold text-[#1C1917]">
+                      <h3 className="text-base sm:text-lg font-bold text-[#111827]">
                         الان در چه موقعیتی هستید؟
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#57534E]">
+                      <p className="text-xs sm:text-sm text-[#4B5563]">
                         با انتخاب وضعیت واقعی‌تان، خلاصه پیشنهادی این بخش برایتان شخصی‌سازی می‌شود.
                       </p>
                     </div>
@@ -581,9 +576,9 @@ export function ContactSection({ settings }: ContactSectionProps) {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setSelectedStageId(stage.id)}
-                            className={`w-full text-right rounded-2xl px-4 py-3 min-h-[52px] border flex items-center justify-between gap-3 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] ${
+                            className={`w-full text-right rounded-2xl px-4 py-3 min-h-[52px] border flex items-center justify-between gap-3 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] ${
                               active
-                                ? "bg-[#FAF2EB] border-[#C24927] ring-1 ring-[#C24927]/25"
+                                ? "bg-[#FDF2EE] border-[#E54D32] ring-1 ring-[#E54D32]/25"
                                 : "bg-white border-[#E7DDD2] hover:bg-[#FAF6F0]"
                             }`}
                           >
@@ -591,13 +586,13 @@ export function ContactSection({ settings }: ContactSectionProps) {
                               <span
                                 className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                   active
-                                    ? "bg-[#C24927] text-white"
-                                    : "bg-[#FAF6F0] text-[#57534E]"
+                                    ? "bg-[#D13E24] text-white"
+                                    : "bg-[#FAF6F0] text-[#4B5563]"
                                 }`}
                               >
                                 <StageIcon className="h-4 w-4" />
                               </span>
-                              <span className="text-xs sm:text-sm font-bold text-[#1C1917]">
+                              <span className="text-xs sm:text-sm font-bold text-[#111827]">
                                 {stage.title}
                               </span>
                             </div>
@@ -605,7 +600,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                               aria-hidden="true"
                               className={`h-5 w-5 rounded-full border flex items-center justify-center shrink-0 ${
                                 active
-                                  ? "bg-[#C24927] border-[#C24927] text-white"
+                                  ? "bg-[#D13E24] border-[#D13E24] text-white"
                                   : "border-[#D6CFC4] bg-white"
                               }`}
                             >
@@ -630,10 +625,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                   <div className="space-y-6 flex-1 flex flex-col">
                     <div className="space-y-3">
                       <div className="space-y-1">
-                        <h3 className="text-base sm:text-lg font-bold text-[#1C1917]">
+                        <h3 className="text-base sm:text-lg font-bold text-[#111827]">
                           چه محصولی مدنظرتان است؟
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#57534E]">
+                        <p className="text-xs sm:text-sm text-[#4B5563]">
                           می‌توانید یک یا چند مورد را انتخاب کنید.
                         </p>
                       </div>
@@ -647,10 +642,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                               type="button"
                               aria-pressed={checked}
                               onClick={() => toggleProduct(item)}
-                              className={`flex items-center justify-between gap-2.5 rounded-2xl p-3.5 min-h-[52px] border text-right cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] ${
+                              className={`flex items-center justify-between gap-2.5 rounded-2xl p-3.5 min-h-[52px] border text-right cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] ${
                                 checked
-                                  ? "bg-[#FAF2EB] border-[#C24927] text-[#1C1917]"
-                                  : "bg-white border-[#E7DDD2] text-[#57534E] hover:bg-[#FAF6F0]"
+                                  ? "bg-[#FDF2EE] border-[#E54D32] text-[#111827]"
+                                  : "bg-white border-[#E7DDD2] text-[#4B5563] hover:bg-[#FAF6F0]"
                               }`}
                             >
                               <span className="text-xs sm:text-sm font-bold">{item}</span>
@@ -658,7 +653,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                                 aria-hidden="true"
                                 className={`h-5 w-5 rounded-md border flex items-center justify-center shrink-0 ${
                                   checked
-                                    ? "bg-[#C24927] border-[#C24927] text-white"
+                                    ? "bg-[#D13E24] border-[#D13E24] text-white"
                                     : "border-[#D6CFC4] bg-white"
                                 }`}
                               >
@@ -671,7 +666,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     </div>
 
                     <div className="space-y-3 pt-4 border-t border-[#E7DDD2]">
-                      <div className="text-sm font-bold text-[#1C1917]">
+                      <div className="text-sm font-bold text-[#111827]">
                         زمان‌بندی مدنظرتان برای شروع:
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -683,10 +678,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                               type="button"
                               aria-pressed={active}
                               onClick={() => setSelectedTimeline(tl.label)}
-                              className={`rounded-2xl px-3.5 py-2.5 min-h-[46px] border text-xs font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] ${
+                              className={`rounded-2xl px-3.5 py-2.5 min-h-[46px] border text-xs font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] ${
                                 active
-                                  ? "bg-[#1C1917] border-[#1C1917] text-white"
-                                  : "bg-[#FAF6F0] border-[#E7DDD2] text-[#57534E] hover:text-[#1C1917]"
+                                  ? "bg-[#111827] border-[#111827] text-white"
+                                  : "bg-[#FAF6F0] border-[#E7DDD2] text-[#4B5563] hover:text-[#111827]"
                               }`}
                             >
                               {tl.label}
@@ -731,7 +726,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     )}
 
                     <div className="space-y-2">
-                      <span className="block text-sm font-bold text-[#1C1917]">
+                      <span className="block text-sm font-bold text-[#111827]">
                         ترجیح می‌دهید از چه طریقی پاسخ بدهم؟
                       </span>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -744,10 +739,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                               type="button"
                               aria-pressed={active}
                               onClick={() => setPreferredChannel(ch.id)}
-                              className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 min-h-[44px] border text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321] ${
+                              className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 min-h-[44px] border text-xs font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24] ${
                                 active
-                                  ? "bg-[#FAF2EB] border-[#C24927] text-[#B84321]"
-                                  : "bg-[#FAF6F0] border-[#E7DDD2] text-[#57534E] hover:text-[#1C1917]"
+                                  ? "bg-[#FDF2EE] border-[#E54D32] text-[#D13E24]"
+                                  : "bg-[#FAF6F0] border-[#E7DDD2] text-[#4B5563] hover:text-[#111827]"
                               }`}
                             >
                               <ChIcon className="h-3.5 w-3.5 shrink-0" />
@@ -762,7 +757,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="block text-sm font-bold text-[#1C1917] mb-1.5"
+                          className="block text-sm font-bold text-[#111827] mb-1.5"
                         >
                           نام شما *
                         </label>
@@ -781,10 +776,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                             if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                           }}
                           placeholder="مثلاً: علی رضایی"
-                          className={`w-full rounded-xl bg-[#FAF6F0] border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                          className={`w-full rounded-xl bg-[#FAF6F0] border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                             errors.name
                               ? "border-rose-500 focus-visible:border-rose-500"
-                              : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                              : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                           }`}
                         />
                         {errors.name && (
@@ -800,7 +795,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                       <div>
                         <label
                           htmlFor="contact-info"
-                          className="block text-sm font-bold text-[#1C1917] mb-1.5"
+                          className="block text-sm font-bold text-[#111827] mb-1.5"
                         >
                           شماره تماس یا آیدی *
                         </label>
@@ -822,10 +817,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
                             }
                           }}
                           placeholder="0912... / @id"
-                          className={`w-full rounded-xl bg-[#FAF6F0] border px-4 py-3 min-h-[44px] text-sm text-[#1C1917] placeholder:text-[#78716C] text-left tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 ${
+                          className={`w-full rounded-xl bg-[#FAF6F0] border px-4 py-3 min-h-[44px] text-sm text-[#111827] placeholder:text-[#6B7280] text-left tabular-nums transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 ${
                             errors.contactInfo
                               ? "border-rose-500 focus-visible:border-rose-500"
-                              : "border-[#E7DDD2] focus-visible:border-[#B84321]"
+                              : "border-[#E7DDD2] focus-visible:border-[#D13E24]"
                           }`}
                         />
                         {errors.contactInfo && (
@@ -843,7 +838,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                     <div>
                       <label
                         htmlFor="contact-message"
-                        className="block text-sm font-bold text-[#1C1917] mb-1.5"
+                        className="block text-sm font-bold text-[#111827] mb-1.5"
                       >
                         توضیح کوتاه درباره کسب‌وکار یا ایده‌تان (اختیاری)
                       </label>
@@ -859,7 +854,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
                           if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                         }}
                         placeholder="مثلاً: یک کلینیک زیبایی داریم و می‌خواهیم نوبت‌دهی آنلاین و یادآوری پیامکی داشته باشیم..."
-                        className="w-full rounded-xl bg-[#FAF6F0] border border-[#E7DDD2] focus-visible:border-[#B84321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]/30 px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#78716C] resize-none transition-colors duration-200"
+                        className="w-full rounded-xl bg-[#FAF6F0] border border-[#E7DDD2] focus-visible:border-[#D13E24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]/30 px-4 py-3 text-sm text-[#111827] placeholder:text-[#6B7280] resize-none transition-colors duration-200"
                       />
                       {errors.message && (
                         <p
@@ -883,9 +878,9 @@ export function ContactSection({ settings }: ContactSectionProps) {
                           <ArrowLeft className="h-4 w-4" />
                         </Button>
                       </div>
-                      <p className="flex items-center justify-center gap-1.5 text-xs text-[#57534E]">
+                      <p className="flex items-center justify-center gap-1.5 text-xs text-[#4B5563]">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#0F766E] shrink-0" />
-                        <span>بدون تعهد مالی — پاسخ مستقیم از {settings.brandName}</span>
+                        <span>پاسخ مستقیم از {settings.brandName}</span>
                       </p>
                     </div>
                   </form>

@@ -39,22 +39,22 @@ export default async function BlogIndexPage() {
         phone: settings.phone,
       }}
     >
-      <div className="studio-shell min-h-screen bg-[#FAF8F5] text-[#1C1917]">
-        <Navbar brandName={settings.brandName} />
-        <main id="main-content" className="py-16 sm:py-24 bg-[#FAF8F5]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="studio-shell min-h-screen bg-[#FAF6F0] text-[#111827]">
+        <Navbar brandName={settings.brandName} brandSubtitle={settings.brandSubtitle} />
+        <main id="main-content" className="py-16 sm:py-24 bg-[#FAF6F0]">
+          <div className="mx-auto max-w-[1380px] px-3 sm:px-5">
             <header className="max-w-2xl mb-12 space-y-4">
               <Badge variant="indigo">وبلاگ و یادداشت‌ها</Badge>
-              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#1C1917] leading-[1.3] text-balance">
+              <h1 className="text-[28px] sm:text-4xl font-extrabold text-[#111827] leading-[1.3] text-balance">
                 مقالات کاربردی توسعه موبایل و وب
               </h1>
-              <p className="text-base text-[#57534E] leading-7">
+              <p className="text-base text-[#4B5563] leading-7">
                 آموزش‌های عملی، الگوهای معماری تمیز و راهنماهای تصمیم‌گیری برای صاحبان کسب‌وکار و توسعه‌دهندگان.
               </p>
             </header>
 
             {posts.length === 0 ? (
-              <div className="rounded-3xl bg-white border border-[#E7E1D8] p-12 text-center text-[#57534E] text-base">
+              <div className="rounded-3xl bg-white border border-[#E7DDD2] p-12 text-center text-[#4B5563] text-base">
                 هنوز مقاله‌ای منتشر نشده است.
               </div>
             ) : (
@@ -62,12 +62,12 @@ export default async function BlogIndexPage() {
                 {posts.map((post) => (
                   <article
                     key={post.id}
-                    className="group flex flex-col rounded-3xl bg-white border border-[#E7E1D8] overflow-hidden hover:border-[#B84321]/40 transition-colors duration-200"
+                    className="group flex flex-col rounded-3xl bg-white border border-[#E7DDD2] overflow-hidden hover:border-[#D13E24]/40 transition-colors duration-200"
                   >
                     {post.coverImage && (
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="block aspect-[16/9] overflow-hidden border-b border-[#E7E1D8] bg-[#F3EFE8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B84321]"
+                        className="block aspect-[16/9] overflow-hidden border-b border-[#E7DDD2] bg-[#F3EFE8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D13E24]"
                       >
                         <img
                           src={post.coverImage}
@@ -79,7 +79,7 @@ export default async function BlogIndexPage() {
                       </Link>
                     )}
                     <div className="p-6 flex flex-col flex-1">
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#57534E] mb-4 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563] mb-4 tabular-nums">
                         {post.isPopular && (
                           <Badge variant="amber">
                             <Flame className="h-3 w-3" />
@@ -95,22 +95,22 @@ export default async function BlogIndexPage() {
                         </span>
                       </div>
 
-                      <h2 className="text-lg font-extrabold text-[#1C1917] mb-3 leading-[1.4] group-hover:text-[#B84321] transition-colors duration-200 text-balance">
+                      <h2 className="text-lg font-extrabold text-[#111827] mb-3 leading-[1.4] group-hover:text-[#D13E24] transition-colors duration-200 text-balance">
                         <Link
                           href={`/blog/${post.slug}`}
-                          className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                          className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                         >
                           {post.title}
                         </Link>
                       </h2>
 
-                      <p className="text-base text-[#57534E] leading-7 mb-6 line-clamp-3">
+                      <p className="text-base text-[#4B5563] leading-7 mb-6 line-clamp-3">
                         {post.excerpt}
                       </p>
 
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="mt-auto pt-4 border-t border-[#E7E1D8] inline-flex items-center gap-2 text-sm font-bold text-[#B84321] group-hover:text-[#1C1917] transition-colors duration-200 min-h-[44px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                        className="mt-auto pt-4 border-t border-[#E7DDD2] inline-flex items-center gap-2 text-sm font-bold text-[#D13E24] group-hover:text-[#111827] transition-colors duration-200 min-h-[44px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                       >
                         <span>مطالعه مقاله</span>
                         <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />

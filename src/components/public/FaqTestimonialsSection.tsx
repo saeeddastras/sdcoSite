@@ -26,18 +26,18 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
       id="faq"
       className="scroll-mt-24 py-16 sm:py-20 border-b border-[#E7DDD2] studio-bg-mesh"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] px-3 sm:px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="h-11 w-11 rounded-2xl bg-[#FAF2EB] border border-[#ECCFBC] text-[#C24927] flex items-center justify-center shrink-0">
+              <span className="h-11 w-11 rounded-2xl bg-[#FDF2EE] border border-[#ECCFBC] text-[#E54D32] flex items-center justify-center shrink-0">
                 <HelpCircle className="h-5 w-5" />
               </span>
               <div className="space-y-1">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#1C1917] leading-[1.35]">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#111827] leading-[1.35]">
                   سوالات متداول
                 </h2>
-                <p className="text-sm text-[#57534E]">پاسخ کوتاه به پرسش‌های رایج</p>
+                <p className="text-sm text-[#4B5563]">پاسخ کوتاه به پرسش‌های رایج</p>
               </div>
             </div>
 
@@ -50,10 +50,10 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
                     note: "سوال دیگری پیش از شروع پروژه دارم و مایل به گفتگوی کوتاه هستم.",
                   })
                 }
-                className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#B84321]/50 px-5 py-2.5 min-h-[44px] text-sm font-bold text-[#1C1917] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-[#FAF6F0] border border-[#E7DDD2] hover:border-[#D13E24]/50 px-5 py-2.5 min-h-[44px] text-sm font-bold text-[#111827] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
               >
                 <span>سوال دیگری دارید؟ مستقیم بپرسید</span>
-                <ArrowLeft className="h-4 w-4 text-[#C24927]" />
+                <ArrowLeft className="h-4 w-4 text-[#E54D32]" />
               </button>
             </div>
           </div>
@@ -68,7 +68,7 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
                   key={faq.id}
                   className={`rounded-2xl border transition-colors duration-200 ${
                     isOpen
-                      ? "bg-white border-[#B84321]/45"
+                      ? "bg-white border-[#D13E24]/45"
                       : "bg-white/90 border-[#E7DDD2] hover:bg-white"
                   }`}
                 >
@@ -78,14 +78,14 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 px-5 py-3.5 min-h-[48px] text-right cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                    className="w-full flex items-center justify-between gap-4 px-5 py-3.5 min-h-[48px] text-right cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                   >
-                    <span className="text-sm sm:text-[15px] font-bold text-[#1C1917] leading-[1.5]">
+                    <span className="text-sm sm:text-[15px] font-bold text-[#111827] leading-[1.5]">
                       {faq.question}
                     </span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180 text-[#B84321]" : "text-[#57534E]"
+                        isOpen ? "rotate-180 text-[#D13E24]" : "text-[#4B5563]"
                       }`}
                     />
                   </button>
@@ -94,7 +94,7 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
                       id={panelId}
                       role="region"
                       aria-labelledby={buttonId}
-                      className="px-5 pb-4 text-sm text-[#57534E] leading-[1.8] border-t border-[#E7DDD2] pt-3 max-w-2xl"
+                      className="px-5 pb-4 text-sm text-[#4B5563] leading-[1.8] border-t border-[#E7DDD2] pt-3 max-w-[56ch]"
                     >
                       {faq.answer}
                     </div>
@@ -108,7 +108,7 @@ export function FaqTestimonialsSection({ faqs }: FaqTestimonialsSectionProps) {
                 <button
                   type="button"
                   onClick={() => setShowAll((v) => !v)}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-bold text-[#B84321] hover:text-[#1C1917] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B84321]"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-sm font-bold text-[#B43820] hover:text-[#111827] transition-colors duration-200 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D13E24]"
                 >
                   <span>{showAll ? "نمایش کمتر" : "مشاهده همه سوالات"}</span>
                   <ChevronDown
